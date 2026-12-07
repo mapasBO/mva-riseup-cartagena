@@ -1,0 +1,39 @@
+# --- Never version data (internal layers, census derivatives, licensed sources) ---
+MVA/
+**/Data_Input/
+**/Process/
+**/Data_Output/
+*.gpkg
+*.gpkg-*
+*.tif
+*.tiff
+*.tif.aux.xml
+*.ovr
+*.img
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.gdb/
+*.mdb
+*.qgz
+*.qgs
+*.qgd
+*.zip
+*.xlsx
+*.parquet
+*.nc
+# GBIF / eBird downloads
+*occurrence*.txt
+# machine-specific paths
+config/local_paths.yaml
+# Python / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini

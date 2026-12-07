@@ -1,0 +1,46 @@
+dimension;role;guide_name;current_layer;source;container;geom;field;polarity;relevance;phase1_action;notes
+Base_Layer;base;Cartagena_BL_DistrictBoundary;REF_LimiteDistrital;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;TIPO_LIMITE;;Ref;copy;Extent of the 12.5 m grid
+Base_Layer;base;Cartagena_BL_UrbanPerimeter;REF_PerimetroUrbano;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ref;copy;Analysis mask candidate (D08)
+Base_Layer;base;Cartagena_BL_UrbanAreaHomologated;area_homologa_CTG;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ref;copy;Mask used for UHI, analysis mask candidate (D08)
+Base_Layer;base;Cartagena_BL_Neighbourhoods;REF_Barrios;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;nom_territ;;Ref;copy;170 barrios, hotspot unit (D09)
+Base_Layer;base;Cartagena_BL_Neighbourhoods_POT2026;dp_barrios_pot2026;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Nombre_Ter;;Ref;assign CRS 9377 then copy;182 barrios, stored with 'Undefined SRS' (srs_id 99999) – verify coordinates before assigning 9377
+Base_Layer;base;Cartagena_BL_Localities;REF_Localidades;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ref;copy;3 localidades
+Base_Layer;base;Cartagena_BL_UCG;REF_UCG;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ref;copy;Unidades Comuneras de Gobierno
+Base_Layer;base;Cartagena_BL_Corregimientos;REF_Corregimientos;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ref;copy;
+Base_Layer;base;Cartagena_BL_PopulatedCentres;REF_CentrosPoblados;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ref;copy;
+Base_Layer;base;Cartagena_BL_Hex500m;BIO_Ind4_Aves_Hex500m;alcaldia;Cartagena_MVA_Indicadores_9377.gpkg;polygon;hex_id;;Ref;copy geometry + hex_id only;Same 3,322 hexagons as birds and riparian indicators
+Base_Layer;base;Cartagena_BL_Hillshade;REF_Hillshade_10m;compartir;RASTER/REF_Hillshade_10m.tif;raster;;;Ref;copy;Cartographic background only
+CC;indicator;Cartagena_CCInd1_Flood;Inundaciones_Integrada_Urbano (= CC_Ind2_Inundaciones);compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Amz_Integr;+;A;rasterize categorical (hazard_scores);Cleaned version (24 parts). Alta/Media/Baja
+CC;indicator;Cartagena_CCInd2_Landslide;Movimientos_en_masa_Urbano (= CC_Ind3_MovimientosMasa);compartir;Cartagena_MVA_2026_9377.gpkg;polygon;AME_MM_VAL;+;A;rasterize categorical (hazard_scores);Cleaned version (21 parts)
+CC;indicator;Cartagena_CCInd3_UrbanHeat;MVA_CC_Ind_UHI_Thermal_Severity_CTG (= CC_Ind4_UHI_Severidad);compartir;RASTER/MVA_CC_Ind_UHI_Thermal_Severity_CTG.tif;raster;band 1 (°C anomaly);+;A;check CRS/grid, warp to 12.5 m master grid (bilinear);Exported from GEE at 30 m (EPSG:32618) – confirm it was reprojected to 9377
+CC;indicator;Cartagena_CCInd4_CoastalErosion;CC_Ind1_ErosionCostera;alcaldia;Cartagena_MVA_Indicadores_9377.gpkg;line;amen_erosi;+;A;buffer (distance TBD) + rasterize ordinal;Levels Muy Alta/Alta/Moderada/Baja/Muy Baja/SD (10 SD). INVEMAR/CDKN 2011
+CC;indicator;Cartagena_CCInd5_Elevation;CC_Climatico_CC_Ind6_DEM_Elevacion (= CC_Ind6);compartir;RASTER/CC_Climatico_CC_Ind6_DEM_Elevacion.tif;raster;band 1 (m);-;M;resample 12.5069 -> 12.5 m (bilinear);Low elevation = sea-level / flood exposure. Possibly redundant with Flood (check Spearman)
+CC;indicator;Cartagena_CCInd6_Slope;CC_Climatico_CC_Ind7_Pendientes (= CC_Ind7);compartir;RASTER/CC_Climatico_CC_Ind7_Pendientes.tif;raster;band 1 (degrees);+;M;resample 12.5069 -> 12.5 m (bilinear);Possibly redundant with Landslide
+CC;context;Cartagena_CCCtx_UHI_Classified;CC_Ind5_UHI_Clasificado;alcaldia;RASTER/CC_Ind5_UHI_Clasificado.tif;raster;;;Ctx;copy;Derived from CCInd3
+CC;context;Cartagena_CCCtx_LST_2014_2017;CC_Ctx_LST_Pasada;alcaldia;RASTER/CC_Ctx_LST_Pasada.tif;raster;;;Ctx;copy;
+CC;context;Cartagena_CCCtx_LST_2022_2025;CC_Ctx_LST_Presente;alcaldia;RASTER/CC_Ctx_LST_Presente.tif;raster;;;Ctx;copy;
+CC;context;Cartagena_CCCtx_SeaFlood;Amenaza_IN_ANM_Urbano_Actual;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Categoria;;M/Ctx;copy;Already inside Amz_Integr
+CC;context;Cartagena_CCCtx_FloodConditionPOT;CA_Inundaciones_Urbano_y_Expansion;indicators_compartir;Cartagena_2026_indicators_MVA_9377.gpkg;polygon;;;Ctx;copy;Normative POT layer
+CC;context;Cartagena_CCCtx_Wildfire;Amenaza_Incendios_Forestales_U_Exp;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Amenaza;;B;copy;No 'Alta' class, almost no variation
+BIO;indicator;Cartagena_BIOInd1_ProtectedSoil;BIO_Ind1_SuelosProteccion;alcaldia;Cartagena_MVA_Indicadores_9377.gpkg;polygon;CategoriaProteccion = 1 (Ambiental);-;A;filter type 1 + rasterize presence (0/1);Types 3/4/6 (services, heritage, other) excluded
+BIO;indicator;Cartagena_BIOInd2_RiparianBuffer;BIO_Ind2_RondasHidricas;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;-;A;rasterize presence (0/1);1,195.8 ha (Ciénaga de la Virgen + Arroyo Matute)
+BIO;indicator;Cartagena_BIOInd3_CanopyHeight;BIO_Ind3_CanopyHeight;alcaldia;RASTER/BIO_Ind3_CanopyHeight.tif;raster;band 1 (m);-;A;reproject 4326 -> 9377 and aggregate ~1 m -> 12.5 m (average);Meta/WRI 2024, CC BY 4.0 (attribution)
+BIO;indicator;Cartagena_BIOInd4_Birds;BIO_Ind4_Aves;compartir;RASTER/BIO_Ind4_Aves.tif;raster;band 1 (vulnerability 0–1);+;A;copy (already on master grid, already inverted);Already 1 - minmax(index). Do not invert again. CV R2 = 0.17
+BIO;context;Cartagena_BIOCtx_BirdsHex500m;BIO_Ind4_Aves_Hex500m;alcaldia;Cartagena_MVA_Indicadores_9377.gpkg;polygon;indice_aves, calidad;;Ctx;copy;Observed index (118 sufficient hexagons)
+BIO;context;Cartagena_BIOCtx_BirdsUncertainty;BIO_Ctx_Aves_Incertidumbre;alcaldia;RASTER/BIO_Ctx_Aves_Incertidumbre.tif;raster;;;Ctx;copy;
+BIO;context;Cartagena_BIOCtx_RiparianHex500m;BIO_Ind2_RondasHidricas_Hex500m;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;pct_ronda;;Ctx;copy;
+BIO;context;Cartagena_BIOCtx_Wetlands;Humedales;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;M;copy;Included in EEP
+BIO;context;Cartagena_BIOCtx_DryForest;Bosque_Seco_Tropical_Urbano;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;M;copy;Included in EEP
+BIO;context;Cartagena_BIOCtx_RondaCienaga;Ronda_hidrica_C_Virgen;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ctx;copy;Source of BIOInd2
+URB;indicator;Cartagena_URBInd1_PopDensity;Densidad_Poblacional_Ha (= URB_Ind1);compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Densi2024;+;A;rasterize continuous;Manzanas (10,096)
+URB;indicator;Cartagena_URBInd2_Poverty_IPM;IPM_Cartagena (= URB_Ind2);compartir;Cartagena_MVA_2026_9377.gpkg;polygon;ipm;+;A;rasterize continuous;Use continuous ipm, not CATEGORIA (incoherent labels)
+URB;indicator;Cartagena_URBInd3_HousingDeficit;VH_Deficit_Habitacional_Manzanas;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;dvhabitat;+;A;rasterize continuous;Spearman with Acc_Total -0.64
+URB;indicator;Cartagena_URBInd4_InformalSettlements;Asentamientos_humanos_informales (= URB_Ind6);compartir;Cartagena_MVA_2026_9377.gpkg;polygon;ESTADO;+;A;rasterize presence (0/1);140 polygons
+URB;indicator;Cartagena_URBInd5_ServiceAccess;Accesibilidad_Serv_Pub_Urb;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Acc_Total;-;A;rasterize continuous;Do not use De_Esc_he (r = 0.94 with density)
+URB;indicator;Cartagena_URBInd6_RoadCondition;URB_Ind3_ViasEstado;alcaldia;Cartagena_MVA_Indicadores_9377.gpkg;line;condicion;+;M;score MALA=1 REGULAR=0.5 BUENA=0 + density per cell (TBD);186 records NO INFORMA/SIN COMPLETAR
+URB;indicator;Cartagena_URBInd7_BuildingDensity;URB_Ind4_Edificaciones;alcaldia;Cartagena_MVA_Indicadores_9377.gpkg;polygon;area_in_meters;+;M;built-up fraction per cell;Google Open Buildings (CC BY 4.0). 393,333 footprints
+URB;context;Cartagena_URBCtx_IPM_HotSpot;IPM_Cartagena_HotSpot;indicators_compartir;Cartagena_2026_indicators_MVA_9377.gpkg;polygon;Gi_Bin;;Ctx;copy;Derived from IPM: never together with URBInd2
+URB;context;Cartagena_URBCtx_UrbanGrowth;CU_Crecimiento_Urbano;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Año;;M;copy;Increments 2000 / 2000–2013 / 2013–2023
+URB;context;Cartagena_URBCtx_LULC_MapBiomas_<year>;URB_Ind5_LULC_MapBiomas_<year>;alcaldia;RASTER/URB_Ind5_LULC_MapBiomas_<year>.tif;raster;class;;Ctx;copy (years 1985 1995 2005 2015 2024);Check classes 6 and 75
+URB;context;Cartagena_URBCtx_Census2018_NARP;URB_Censo2018_PctNARP;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ctx;copy (internal only);Census microdata derivative – internal use
+URB;context;Cartagena_URBCtx_LandUseCadastre;US_Uso_Actual_Suelo;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;;Ctx;copy (internal only);UAECD cadastre 2023 – internal use

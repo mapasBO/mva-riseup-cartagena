@@ -1,0 +1,5 @@
+# Copy to local_paths.yaml (git-ignored) and edit for your machine.
+mva_root: "C:/Users/<user>/OneDrive - United Nations/UNH2026_rmolina/CARTAGENA/2_Datos/2_1_Geograficos/MVA_Cartagena2026/MVA"
+sources:
+  compartir: "C:/Users/<user>/OneDrive - United Nations/UNH2026_rmolina/CARTAGENA/2_Datos/2_1_Geograficos/Cartagena_MVA_Compartir"
+  alcaldia:  "C:/Users/<user>/OneDrive - United Nations/UNH2026_rmolina/CARTAGENA/2_Datos/2_1_Geograficos/Cartagena_indicators_MVA"

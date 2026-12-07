@@ -1,0 +1,57 @@
+# MVA – Cartagena de Indias (COL)
+# City configuration for the UNOSAT/UN-Habitat MVA workflow (PyQGIS).
+# Machine-specific paths live in config/local_paths.yaml (not versioned).
+
+city: Cartagena
+country_iso3: COL
+crs: "EPSG:9377"            # MAGNA-SIRGAS / Origen-Nacional (decision D01)
+resolution_m: 12.5          # master grid (decision D02)
+grid_origin:                # upper-left corner of BIO_Ind4_Aves.tif
+  x: 4649658.501
+  y: 2741689.915
+grid_size_px: [8023, 11668] # cols, rows – whole district
+mmu_ha: 1                   # minimum mapping unit after classification (Sieve)
+
+stages: [Data_Input, Process, Data_Output]
+dimensions:
+  Base_Layer: {label_en: Base layers, label_es: Capas base}
+  CC:  {label_en: Climate,       label_es: Clima,          output: Climate_Vulnerability}
+  BIO: {label_en: Biodiversity,  label_es: Biodiversidad,  output: Biodiversity_Vulnerability}
+  URB: {label_en: Urban,         label_es: Urbana,         output: Urban_Vulnerability}
+  Combined: {label_en: Combined, label_es: Combinada,      output: Combined_Vulnerability}
+
+# Naming (decision D05):
+#   indicators : <City>_<DIM>Ind<N>_<Name>       e.g. Cartagena_CCInd1_Flood
+#   context    : <City>_<DIM>Ctx_<Name>          (not part of the index)
+#   base layers: <City>_BL_<Name>
+#   dimension  : <City>_<Dimension>_Vulnerability e.g. Cartagena_Climate_Vulnerability
+#   hotspots   : <City>_<Dimension>_Vulnerability_<Unit>  (Unit = Hex500m | Barrios)
+naming:
+  indicator: "{city}_{dim}Ind{n}_{name}"
+  context:   "{city}_{dim}Ctx_{name}"
+  base:      "{city}_BL_{name}"
+  dimension: "{city}_{output}"
+  hotspot:   "{city}_{output}_{unit}"
+
+# Normalisation (decision D06): min–max to 0–1, 1 = highest vulnerability.
+# polarity "+" : more value -> more vulnerable ; "-" : inverted (1 - minmax)
+classes:
+  breaks: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  labels_en: [Very low, Low, Moderate, High, Very high]
+  labels_es: [Muy baja, Baja, Media, Alta, Muy alta]
+
+# Categorical hazard scores (proposal, decision D07 – pending validation)
+hazard_scores: {Alta: 1.0, Media: 0.67, Baja: 0.33, outside: 0.0}
+
+masks:
+  extent: Cartagena_BL_DistrictBoundary
+  analysis: Cartagena_BL_UrbanPerimeter      # pending D08: vs UrbanAreaHomologated
+
+hotspots:
+  hex: {layer: Cartagena_BL_Hex500m, size_m: 500, id_field: hex_id}   # same 3,322 hexagons as the bird indicator
+  neighbourhoods: {layer: Cartagena_BL_Neighbourhoods, id_field: nom_territ}  # pending D09
+  zonal_stats: [mean, median, stdev, count]
+  bivariate: [Climate_Vulnerability, Urban_Vulnerability]                  # pending D10
+
+# Full layer crosswalk (current layer -> guide name): config/layer_crosswalk_cartagena.csv
+crosswalk: config/layer_crosswalk_cartagena.csv
