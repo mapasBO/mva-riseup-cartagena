@@ -16,7 +16,7 @@ CC;indicator;Cartagena_CCInd4_SeaLevelFlood;Amenaza_IN_ANM_Urbano_Actual;compart
 CC;indicator;Cartagena_CCInd5_Wildfire;Amenaza_Incendios_Forestales_U_Exp;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Amenaza;+;B;rasterize categorical (hazard_scores);Only Media/Baja/Sin identificar - little variation
 CC;indicator;Cartagena_CCInd6_Elevation;CC_Climatico_CC_Ind6_DEM_Elevacion;compartir;RASTER/CC_Climatico_CC_Ind6_DEM_Elevacion.tif;raster;band 1 (m);-;M;resample 12.5069 -> 12.5 m (bilinear);Low elevation = flood / sea-level exposure
 CC;indicator;Cartagena_CCInd7_Slope;CC_Climatico_CC_Ind7_Pendientes;compartir;RASTER/CC_Climatico_CC_Ind7_Pendientes.tif;raster;band 1 (degrees);+;M;resample 12.5069 -> 12.5 m (bilinear);Possibly redundant with CCInd2
-BIO;indicator;Cartagena_BIOInd1_RiparianBuffer;BIO_Ind2_RondasHidricas;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;-;A;rasterize presence (0/1);1,195.8 ha (Cienaga de la Virgen + Arroyo Matute)
+BIO;indicator;Cartagena_BIOInd1_RiparianBuffer;BIO_Ind2_RondasHidricas;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;elemento;+;A;rasterize scores (Faja paralela 0.8 / Area aferente 0.5 / outside 0) - no min-max (D20);1,195.8 ha (Cienaga de la Virgen + Arroyo Matute)
 BIO;indicator;Cartagena_BIOInd2_Birds;BIO_Ind4_Aves;compartir;RASTER/BIO_Ind4_Aves.tif;raster;band 1 (vulnerability 0-1);+;A;copy (already on master grid);Already 1 - minmax(index): do not invert again. CV R2 = 0.17
 BIO;indicator;Cartagena_BIOInd3_DryForest;Bosque_Seco_Tropical_Urbano;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;-;M;rasterize presence (0/1);42 polygons
 URB;indicator;Cartagena_URBInd1_PopDensity;Densidad_Poblacional_Ha;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Densi2024;+;A;rasterize continuous;Manzanas (10,096)
