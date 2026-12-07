@@ -33,7 +33,7 @@ MVA/COL/Cartagena/
 | Phase | Guide section | Status |
 |---|---|---|
 | 0 Preparation | 1 | ✅ folders, crosswalk, repo |
-| 1 Indicators | 2–4 | ⏳ |
+| 1 Indicators | 2–4 | ✅ 15 indicators in Data_Output |
 | 2 Vulnerability | 4.5 | ⏳ |
 | 3 Hotspots (hexagons 500 m + barrios) | 5 | ⏳ |
 

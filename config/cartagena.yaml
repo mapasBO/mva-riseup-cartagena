@@ -48,8 +48,10 @@ riparian_scores: {"Faja paralela": 0.2, "Área de protección o conservación af
 # Outlier cap before min-max (D21): values above the 99th percentile are set to p99.
 # Checked per continuous indicator in Phase 1; applied only where extremes compress the range.
 outlier_cap: {percentile: 99, applied: {URBInd1_PopDensity: 1059.9}}   # hab/ha, Densi2024
-minmax_indicators: [CCInd3_UrbanHeat, CCInd6_Elevation, CCInd7_Slope, URBInd1_PopDensity, URBInd2_Poverty_IPM,
-                    URBInd3_HousingDeficit, URBInd5_ServiceAccess, URBInd7_Census2018_NARP]   # D19
+# Urban growth (CU_Crecimiento_Urbano, field Año = increment): recent growth = more pressure (graded like D07)
+urban_growth_scores: {2023: 1.0, 2013: 0.5, 2000: 0.0, outside: 0.0}
+minmax_indicators: [CCInd3_UrbanHeat, CCInd6_Slope, URBInd1_PopDensity, URBInd2_Poverty_IPM,
+                    URBInd3_HousingDeficit, URBInd6_Census2018_NARP]   # D19, D24
 
 masks:
   extent: Cartagena_BL_DistrictBoundary
@@ -58,6 +60,8 @@ masks:
     union: [Cartagena_BL_UrbanPerimeter, Densidad_Poblacional_Ha]   # perimeter + census manzanas (dissolved)
     buffer_m: 500
     clip_to: Cartagena_BL_DistrictBoundary   # removes sea
+    exclude_corregimientos: [ISLA FUERTE, ARCHIPIELAGO SAN BERNARDO]   # D22: remote, no DEM/hazard data
+    drop_parts_without_manzanas: true
     output: Cartagena_BL_CalculationArea
   coverage:                                  # D17
     mean_of_available: true

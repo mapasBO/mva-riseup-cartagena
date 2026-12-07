@@ -9,9 +9,9 @@ En la Fase 1 no se recolectan datos nuevos: se reutilizan las capas ya calculada
 | Dimensión | Indicadores | Notas |
 |---|---|---|
 | Base | 10 capas base | barrios POT 2026; hexágonos de 500 m del GPKG del proyecto |
-| CC | 7: Flood, Landslide, UrbanHeat, SeaLevelFlood, Wildfire, Elevation, Slope | SeaLevelFlood está contenida en Flood; Wildfire varía poco |
+| CC | 6: Flood, Landslide, UrbanHeat, SeaLevelFlood, Wildfire, Slope | SeaLevelFlood está contenida en Flood; Wildfire varía poco; Elevación excluida (D24) |
 | BIO | 3: RiparianBuffer, Birds, DryForest | Aves ya es una vulnerabilidad 0–1 |
-| URB | 7: PopDensity, Poverty_IPM, HousingDeficit, InformalSettlements, ServiceAccess, UrbanGrowth, Census2018_NARP | NARP: uso interno, requiere justificación conceptual |
+| URB | 6: PopDensity, Poverty_IPM, HousingDeficit, InformalSettlements, UrbanGrowth, Census2018_NARP | NARP: uso interno, requiere justificación conceptual; Accesibilidad excluida (D24) |
 
 No están en el proyecto y por tanto **no se usan**: erosión costera, suelo de protección, altura de dosel, vías, edificaciones, MapBiomas, LST.
 
