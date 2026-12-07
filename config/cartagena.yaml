@@ -45,7 +45,8 @@ hazard_scores: {Alta: 1.0, Media: 0.67, Baja: 0.33, outside: 0.0}
 
 masks:
   extent: Cartagena_BL_DistrictBoundary
-  analysis: Cartagena_BL_UrbanPerimeter      # pending D08: vs UrbanAreaHomologated
+  normalization_extent: layer               # D16: min-max over each layer's current extent
+  analysis: Cartagena_BL_UrbanPerimeter      # D08: mask applied when averaging dimensions
 
 hotspots:
   hex: {layer: Cartagena_BL_Hex500m, size_m: 500, id_field: hex_id}   # same 3,322 hexagons as the bird indicator (from BIO_Ind2_RondasHidricas_Hex500m)

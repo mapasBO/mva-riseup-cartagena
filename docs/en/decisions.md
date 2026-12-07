@@ -9,7 +9,8 @@
 | D05 | 2026-12-07 | Guide-style naming (see `naming.md`); indicators renumbered, old names kept in the crosswalk. | Adopted |
 | D06 | 2026-12-07 | Min–max 0–1, 1 = most vulnerable; inversion by polarity. Birds raster already inverted. | Adopted |
 | D07 | 2026-12-07 | Categorical hazard scores Alta 1 / Media 0.67 / Baja 0.33 / outside 0. Also applies to wildfire (Media/Baja). | Proposal |
-| D08 | — | Analysis mask: urban perimeter vs. homologated urban area (used for UHI). | Pending |
+| D08 | 2026-12-07 | Mask for the dimension and combined averages: `REF_PerimetroUrbano`. | Adopted |
+| D16 | 2026-12-07 | Min–max normalisation over each layer's current extent in the project (not clipped to the perimeter); clipping to the perimeter happens only when averaging. Inside the perimeter, cells outside hazard/presence polygons = 0 (not NoData). Check per indicator the min–max inside vs. outside the perimeter and report compressed ranges. | Adopted |
 | D09 | 2026-12-07 | Barrios: `dp_barrios_pot2026` (182), the only barrios layer in the project; assign EPSG:9377 after checking coordinates. | Adopted |
 | D10 | — | Bivariate pair (default Climate × Urban). | Pending |
 | D11 | 2026-10-04 | No social dimension; IPM and housing deficit are URB indicators. | Adopted |
