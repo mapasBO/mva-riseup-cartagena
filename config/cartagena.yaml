@@ -45,6 +45,9 @@ hazard_scores: {Alta: 1.0, Media: 0.67, Baja: 0.33, Sin Identificar: 0.0, outsid
 # Riparian buffer (D20): user values faja 0.8 / aferente 0.5, inverted (1 - x) because the ronda reduces vulnerability.
 # Final vulnerability scores, field `elemento`, no min-max:
 riparian_scores: {"Faja paralela": 0.2, "Área de protección o conservación aferente": 0.5, outside: 1.0}
+# Outlier cap before min-max (D21): values above the 99th percentile are set to p99.
+# Checked per continuous indicator in Phase 1; applied only where extremes compress the range.
+outlier_cap: {percentile: 99, applied: {URBInd1_PopDensity: 1059.9}}   # hab/ha, Densi2024
 minmax_indicators: [CCInd3_UrbanHeat, CCInd6_Elevation, CCInd7_Slope, URBInd1_PopDensity, URBInd2_Poverty_IPM,
                     URBInd3_HousingDeficit, URBInd5_ServiceAccess, URBInd7_Census2018_NARP]   # D19
 

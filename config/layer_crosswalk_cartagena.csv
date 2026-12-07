@@ -19,7 +19,7 @@ CC;indicator;Cartagena_CCInd7_Slope;CC_Climatico_CC_Ind7_Pendientes;compartir;RA
 BIO;indicator;Cartagena_BIOInd1_RiparianBuffer;BIO_Ind2_RondasHidricas;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;elemento;-;A;rasterize inverted scores (Faja paralela 0.2 / Area aferente 0.5 / outside 1) - no min-max (D20);1,195.8 ha (Cienaga de la Virgen + Arroyo Matute)
 BIO;indicator;Cartagena_BIOInd2_Birds;BIO_Ind4_Aves;compartir;RASTER/BIO_Ind4_Aves.tif;raster;band 1 (vulnerability 0-1);+;A;copy (already on master grid);Already 1 - minmax(index): do not invert again. CV R2 = 0.17
 BIO;indicator;Cartagena_BIOInd3_DryForest;Bosque_Seco_Tropical_Urbano;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;;-;M;rasterize presence (0/1);42 polygons
-URB;indicator;Cartagena_URBInd1_PopDensity;Densidad_Poblacional_Ha;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Densi2024;+;A;rasterize continuous;Manzanas (10,096)
+URB;indicator;Cartagena_URBInd1_PopDensity;Densidad_Poblacional_Ha;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;Densi2024;+;A;rasterize continuous, cap at p99 = 1059.9 hab/ha (D21);Manzanas (10,096). 1,350 manzanas with 0 kept as 0
 URB;indicator;Cartagena_URBInd2_Poverty_IPM;IPM_Cartagena;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;ipm;+;A;rasterize continuous;Continuous ipm, not CATEGORIA
 URB;indicator;Cartagena_URBInd3_HousingDeficit;VH_Deficit_Habitacional_Manzanas;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;dvhabitat;+;A;rasterize continuous;Spearman with Acc_Total -0.64
 URB;indicator;Cartagena_URBInd4_InformalSettlements;Asentamientos_humanos_informales;compartir;Cartagena_MVA_2026_9377.gpkg;polygon;ESTADO;+;A;rasterize presence (0/1);140 polygons
