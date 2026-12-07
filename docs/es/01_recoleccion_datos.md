@@ -2,20 +2,18 @@
 
 En la Fase 1 no se recolectan datos nuevos: se reutilizan las capas ya calculadas y validadas (D03). Cada insumo está en `config/layer_crosswalk_cartagena.csv` con su contenedor de origen, campo, polaridad y preprocesamiento previsto.
 
-## Contenedores de origen (no se versionan)
-| Clave | Carpeta | Contenido |
-|---|---|---|
-| `compartir` | `Cartagena_MVA_Compartir` | Proyecto principal (actualizado 6–7 dic 2026): GPKG con 26 tablas + rásteres (UHI, aves, DEM, pendientes, sombreado) |
-| `alcaldia` | `Cartagena_indicators_MVA` | Paquete para la Alcaldía (4 oct 2026): erosión costera, suelo de protección, vías, edificaciones, dosel, MapBiomas, LST |
-| `indicators_compartir` | `Cartagena_2026_indicators_MVA_Compartir` | Copia del 26 nov: solo para la condición de amenaza CA y el hotspot del IPM |
+## Fuente (no se versiona)
+**Todos los insumos del MVA salen solo del proyecto QGIS actual** (D15): `Cartagena_MVA_Compartir/Cartagena_MVA_2026.qgz`, su GeoPackage `Cartagena_MVA_2026_9377.gpkg` y su carpeta `RASTER/`. Todas las capas temáticas del proyecto entran al cálculo; la redundancia se trata después con Spearman/ACP, no excluyendo capas de antemano.
 
 ## Resumen de la tabla de equivalencias
-| Dimensión | Indicadores | Contexto | Notas |
-|---|---|---|---|
-| Base | — | 11 capas base | incluye la malla de hexágonos de 500 m del indicador de aves |
-| CC | 6 (Flood, Landslide, UrbanHeat, CoastalErosion, Elevation, Slope) | 6 | Elevación y pendientes, posiblemente redundantes |
-| BIO | 4 (ProtectedSoil, RiparianBuffer, CanopyHeight, Birds) | 6 | Aves ya es una vulnerabilidad 0–1 |
-| URB | 7 (PopDensity, Poverty_IPM, HousingDeficit, InformalSettlements, ServiceAccess, RoadCondition, BuildingDensity) | 5 | Hotspot del IPM excluido (derivado del IPM) |
+| Dimensión | Indicadores | Notas |
+|---|---|---|
+| Base | 10 capas base | barrios POT 2026; hexágonos de 500 m del GPKG del proyecto |
+| CC | 7: Flood, Landslide, UrbanHeat, SeaLevelFlood, Wildfire, Elevation, Slope | SeaLevelFlood está contenida en Flood; Wildfire varía poco |
+| BIO | 3: RiparianBuffer, Birds, DryForest | Aves ya es una vulnerabilidad 0–1 |
+| URB | 7: PopDensity, Poverty_IPM, HousingDeficit, InformalSettlements, ServiceAccess, UrbanGrowth, Census2018_NARP | NARP: uso interno, requiere justificación conceptual |
+
+No están en el proyecto y por tanto **no se usan**: erosión costera, suelo de protección, altura de dosel, vías, edificaciones, MapBiomas, LST.
 
 ## Licencias y atribución (citar en los productos)
-GBIF (DOI de la descarga 0005212-260928105237408), altura de dosel Meta/WRI (CC BY 4.0), Google Open Buildings (CC BY 4.0), ALOS PALSAR RTC (ASF/JAXA), MapBiomas Colombia, INVEMAR/CDKN 2011, Alcaldía de Cartagena / SPD (POT 2026, condiciones por confirmar), DANE (CNPV 2018, uso interno).
+GBIF (DOI de la descarga 0005212-260928105237408), ALOS PALSAR RTC (ASF/JAXA), Landsat (USGS) para el UHI, Alcaldía de Cartagena / SPD (POT 2026, condiciones por confirmar), DANE (CNPV 2018, uso interno).

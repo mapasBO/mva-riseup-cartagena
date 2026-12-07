@@ -48,8 +48,8 @@ masks:
   analysis: Cartagena_BL_UrbanPerimeter      # pending D08: vs UrbanAreaHomologated
 
 hotspots:
-  hex: {layer: Cartagena_BL_Hex500m, size_m: 500, id_field: hex_id}   # same 3,322 hexagons as the bird indicator
-  neighbourhoods: {layer: Cartagena_BL_Neighbourhoods, id_field: nom_territ}  # pending D09
+  hex: {layer: Cartagena_BL_Hex500m, size_m: 500, id_field: hex_id}   # same 3,322 hexagons as the bird indicator (from BIO_Ind2_RondasHidricas_Hex500m)
+  neighbourhoods: {layer: Cartagena_BL_Neighbourhoods, id_field: Nombre_Ter}  # dp_barrios_pot2026 (D09)
   zonal_stats: [mean, median, stdev, count]
   bivariate: [Climate_Vulnerability, Urban_Vulnerability]                  # pending D10
 

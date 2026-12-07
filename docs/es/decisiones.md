@@ -2,17 +2,18 @@
 
 | ID | Fecha | Decisión | Estado |
 |---|---|---|---|
-| D01 | 2026-12-07 | CRS EPSG:9377 (MAGNA-SIRGAS Origen Nacional) para todos los productos. Las capas actuales ya están en 9377; solo UHI/LST y el dosel requieren reproyección. | Adoptada |
+| D01 | 2026-12-07 | CRS EPSG:9377 (MAGNA-SIRGAS Origen Nacional) para todos los productos. Las capas actuales ya están en 9377; solo el ráster UHI podría requerir reproyección. | Adoptada |
 | D02 | 2026-12-07 | Malla maestra de 12,5 m, con el origen de `BIO_Ind4_Aves.tif` (4649658,501; 2741689,915), todo el distrito. | Adoptada |
 | D03 | 2026-12-07 | Reutilizar y renombrar las capas ya calculadas y validadas; en la Fase 1 no se recalcula desde fuentes crudas. | Adoptada |
 | D04 | 2026-12-07 | Documentación del repositorio en inglés y español. | Adoptada |
 | D05 | 2026-12-07 | Nombres al estilo de la guía (ver `nomenclatura.md`); indicadores renumerados, nombres antiguos en la tabla de equivalencias. | Adoptada |
 | D06 | 2026-12-07 | Min–max 0–1, 1 = más vulnerable; inversión según polaridad. El ráster de aves ya viene invertido. | Adoptada |
-| D07 | 2026-12-07 | Puntajes de amenaza categórica: Alta 1 / Media 0,67 / Baja 0,33 / fuera 0. Erosión (5 niveles) por definir. | Propuesta |
+| D07 | 2026-12-07 | Puntajes de amenaza categórica: Alta 1 / Media 0,67 / Baja 0,33 / fuera 0. También aplica a incendios (Media/Baja). | Propuesta |
 | D08 | — | Máscara de análisis: perímetro urbano o área urbana homologada (la usada en el UHI). | Pendiente |
-| D09 | — | Capa de barrios: `REF_Barrios` (170) o `dp_barrios_pot2026` (182, sin CRS definido). | Pendiente |
+| D09 | 2026-12-07 | Barrios: `dp_barrios_pot2026` (182), la única capa de barrios del proyecto; asignar EPSG:9377 tras verificar coordenadas. | Adoptada |
 | D10 | — | Par del mapa bivariado (por defecto Clima × Urbana). | Pendiente |
 | D11 | 2026-10-04 | Sin dimensión social; IPM y déficit habitacional son indicadores URB. | Adoptada |
 | D12 | 2026-12-07 | Sin datos en el repositorio; no se reproducen textos ni figuras de la guía (CC BY-NC-ND). | Adoptada |
 | D13 | 2026-10-04 | Unidad mínima de mapeo de 1 ha para el mapa clasificado (Sieve). | Adoptada |
-| D14 | 2026-12-07 | Fuente principal: `Cartagena_MVA_Compartir`; `Cartagena_indicators_MVA` para las capas que faltan allí. | Adoptada |
+| D14 | 2026-12-07 | ~~Complementar con `Cartagena_indicators_MVA`~~ – reemplazada por D15. | Reemplazada |
+| D15 | 2026-12-07 | El MVA usa **todas las capas temáticas del proyecto actual** `Cartagena_MVA_2026.qgz` y solo esas (17 indicadores: CC 7, BIO 3, URB 7). | Adoptada |
