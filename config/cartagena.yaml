@@ -40,8 +40,10 @@ classes:
   labels_en: [Very low, Low, Moderate, High, Very high]
   labels_es: [Muy baja, Baja, Media, Alta, Muy alta]
 
-# Categorical hazard scores (proposal, decision D07 – pending validation)
-hazard_scores: {Alta: 1.0, Media: 0.67, Baja: 0.33, outside: 0.0}
+# Categorical hazard scores (D07, adopted). Absolute 0-1 scale: NOT min-max normalised again (D19).
+hazard_scores: {Alta: 1.0, Media: 0.67, Baja: 0.33, Sin Identificar: 0.0, outside: 0.0}
+minmax_indicators: [CCInd3_UrbanHeat, CCInd6_Elevation, CCInd7_Slope, URBInd1_PopDensity, URBInd2_Poverty_IPM,
+                    URBInd3_HousingDeficit, URBInd5_ServiceAccess, URBInd7_Census2018_NARP]   # D19
 
 masks:
   extent: Cartagena_BL_DistrictBoundary
