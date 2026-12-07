@@ -9,8 +9,10 @@
 | D05 | 2026-12-07 | Nombres al estilo de la guía (ver `nomenclatura.md`); indicadores renumerados, nombres antiguos en la tabla de equivalencias. | Adoptada |
 | D06 | 2026-12-07 | Min–max 0–1, 1 = más vulnerable; inversión según polaridad. El ráster de aves ya viene invertido. | Adoptada |
 | D07 | 2026-12-07 | Puntajes de amenaza categórica: Alta 1 / Media 0,67 / Baja 0,33 / fuera 0. También aplica a incendios (Media/Baja). | Propuesta |
-| D08 | 2026-12-07 | Máscara para los promedios por dimensión y la combinada: `REF_PerimetroUrbano`. | Adoptada |
-| D16 | 2026-12-07 | Normalización min–max sobre la extensión actual de cada capa en el proyecto (sin recortar al perímetro); el recorte al perímetro se aplica solo al promediar. Dentro del perímetro, las celdas fuera de polígonos de amenaza/presencia = 0 (no NoData). Verificar por indicador el min–max dentro y fuera del perímetro y reportar los rangos comprimidos. | Adoptada |
+| D08 | 2026-12-07 | **Área de cálculo** = perímetro urbano (`REF_PerimetroUrbano`) + buffer de 500 m, intersectado con el límite distrital (sin mar). Ahí se alinean los indicadores y se calculan los promedios por dimensión y la combinada, para no recortar los fenómenos de borde. 500 m = tamaño del hexágono. | Adoptada (revisada) |
+| D17 | 2026-12-07 | Cobertura: celdas sin dato quedan como NoData (amenazas = 0 solo dentro del área de estudio de cada amenaza). El promedio por dimensión usa los indicadores disponibles; se entrega un ráster de cobertura (n.º de indicadores por celda) y se marcan como baja confianza las celdas con < 60 % de los indicadores. | Adoptada |
+| D18 | 2026-12-07 | Reporte: hexágonos de 500 m completos que intersectan el perímetro (sin recortar) y barrios; el perímetro se dibuja como línea de referencia. Control en Fase 1: contar manzanas fuera del perímetro + 500 m. | Adoptada |
+| D16 | 2026-12-07 | Normalización min–max sobre la extensión actual de cada capa en el proyecto (sin recortar al perímetro); el promedio se hace en el área de cálculo (D08). Dentro del perímetro, las celdas fuera de polígonos de amenaza/presencia = 0 (no NoData). Verificar por indicador el min–max dentro y fuera del perímetro y reportar los rangos comprimidos. | Adoptada |
 | D09 | 2026-12-07 | Barrios: `dp_barrios_pot2026` (182), la única capa de barrios del proyecto; asignar EPSG:9377 tras verificar coordenadas. | Adoptada |
 | D10 | — | Par del mapa bivariado (por defecto Clima × Urbana). | Pendiente |
 | D11 | 2026-10-04 | Sin dimensión social; IPM y déficit habitacional son indicadores URB. | Adoptada |

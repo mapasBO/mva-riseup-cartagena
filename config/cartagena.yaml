@@ -46,10 +46,18 @@ hazard_scores: {Alta: 1.0, Media: 0.67, Baja: 0.33, outside: 0.0}
 masks:
   extent: Cartagena_BL_DistrictBoundary
   normalization_extent: layer               # D16: min-max over each layer's current extent
-  analysis: Cartagena_BL_UrbanPerimeter      # D08: mask applied when averaging dimensions
+  calculation_area:                          # D08
+    base: Cartagena_BL_UrbanPerimeter
+    buffer_m: 500
+    clip_to: Cartagena_BL_DistrictBoundary   # removes sea
+    output: Cartagena_BL_CalculationArea
+  coverage:                                  # D17
+    mean_of_available: true
+    min_share_indicators: 0.6
+    output_suffix: _Coverage
 
 hotspots:
-  hex: {layer: Cartagena_BL_Hex500m, size_m: 500, id_field: hex_id}   # same 3,322 hexagons as the bird indicator (from BIO_Ind2_RondasHidricas_Hex500m)
+  hex: {layer: Cartagena_BL_Hex500m, size_m: 500, id_field: hex_id, select: intersects_perimeter, clip: false}  # D18   # same 3,322 hexagons as the bird indicator (from BIO_Ind2_RondasHidricas_Hex500m)
   neighbourhoods: {layer: Cartagena_BL_Neighbourhoods, id_field: Nombre_Ter}  # dp_barrios_pot2026 (D09)
   zonal_stats: [mean, median, stdev, count]
   bivariate: [Climate_Vulnerability, Urban_Vulnerability]                  # pending D10
