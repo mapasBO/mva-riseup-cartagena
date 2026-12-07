@@ -50,6 +50,11 @@ riparian_scores: {"Faja paralela": 0.2, "Área de protección o conservación af
 outlier_cap: {percentile: 99, applied: {URBInd1_PopDensity: 1059.9}}   # hab/ha, Densi2024
 # Urban growth (CU_Crecimiento_Urbano, field Año = increment): recent growth = more pressure (graded like D07)
 urban_growth_scores: {2023: 1.0, 2013: 0.5, 2000: 0.0, outside: 0.0}
+# Urban dimension (D26): manzana-based indicators fill streets from neighbouring manzanas (max 25 m),
+# and the urban dimension is computed only where >= 1 manzana indicator exists or an informal settlement is mapped.
+urban_core_indicators: [URBInd1_PopDensity, URBInd2_Poverty_IPM, URBInd3_HousingDeficit, URBInd6_Census2018_NARP]
+street_fill_m: 25
+urban_keep_where: URBInd4_InformalSettlements
 minmax_indicators: [CCInd3_UrbanHeat, URBInd1_PopDensity, URBInd2_Poverty_IPM,
                     URBInd3_HousingDeficit, URBInd6_Census2018_NARP]   # D19, D24
 

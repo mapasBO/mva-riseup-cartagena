@@ -21,6 +21,15 @@ exec(open(str(Path(REPO) / "scripts" / "01_prepare_indicators.py"), encoding="ut
 CAP_RULE = 0.25
 MINMAX = {f"{CITY}_{n}" for n in CFG["minmax_indicators"]}
 ALREADY_INVERTED = {f"{CITY}_BIOInd1_RiparianBuffer"}
+FILL_STREETS = {f"{CITY}_{n}" for n in CFG.get("urban_core_indicators", [])}
+
+
+def _fill_streets(a, gt, prj):
+    """D26: give street cells the value of the neighbouring manzanas (gdal.FillNodata, max street_fill_m, no smoothing)."""
+    mem = gdal.GetDriverByName("MEM").Create("", a.shape[1], a.shape[0], 1, gdal.GDT_Float32)
+    mem.SetGeoTransform(gt); mem.SetProjection(prj); b = mem.GetRasterBand(1); b.SetNoDataValue(NODATA); b.WriteArray(a)
+    gdal.FillNodata(b, None, maxSearchDist=max(1, round(CFG["street_fill_m"] / RES)), smoothingIterations=0)
+    return b.ReadAsArray().astype("float32")
 
 
 def _source_values(r):
@@ -46,6 +55,8 @@ def normalize_indicator(r, g=None, m=None, overwrite=False):
     out = d("Data_Output", r["dimension"]) / f"{name}.tif"
     src = d("Process", r["dimension"]) / process_name(r)
     ds = gdal.Open(str(src)); a = ds.GetRasterBand(1).ReadAsArray().astype("float32")
+    if name in FILL_STREETS:
+        a = _fill_streets(a, ds.GetGeoTransform(), ds.GetProjection())
     valid = (a != NODATA) & np.isfinite(a)
     st = {"indicator": name, "process_file": src.name, "polarity": r["polarity"], "method": "", "min": "",
           "p01": "", "p50": "", "p99": "", "max": "", "cap": "", "cap_applied": False}
