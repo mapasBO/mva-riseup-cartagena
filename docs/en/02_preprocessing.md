@@ -24,7 +24,7 @@ Calculation area 15,804 ha; grid 3,812 × 4,796 px (EPSG:9377, 12.5 m, origin of
 | CCInd4 SeaLevelFlood | scores | – | 0.33 | 0.33 | 58 % |
 | CCInd5 Wildfire | scores | – | 0.33 | 0.67 | 57 % |
 | ~~CCCtx Elevation (−)~~ excluido D24 | min–max | yes (130 m) | 0.81 | 0.85 | 92 % |
-| CCInd6 Slope | min–max | yes (11.5°) | 0.25 | 0.60 | 92 % |
+| ~~CCCtx Slope~~ excluded D25 | min–max | yes (11.5°) | 0.25 | 0.60 | 92 % |
 | BIOInd1 RiparianBuffer | scores (inverted) | – | 1.00 | 1.00 | 100 % |
 | BIOInd2 Birds | already 0–1 | – | 0.69 | 0.84 | 100 % |
 | BIOInd3 DryForest (−) | presence | – | 1.00 | 1.00 | 100 % |

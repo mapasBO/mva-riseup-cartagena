@@ -33,7 +33,7 @@ MVA/COL/Cartagena/
 | Fase | Sección de la guía | Estado |
 |---|---|---|
 | 0 Preparación | 1 | ✅ carpetas, tabla de equivalencias, repositorio |
-| 1 Indicadores | 2–4 | ✅ 15 indicadores en Data_Output |
+| 1 Indicadores | 2–4 | ✅ 14 indicadores en Data_Output |
 | 2 Vulnerabilidad | 4.5 | ⏳ |
 | 3 Hotspots (hexágonos de 500 m + barrios) | 5 | ⏳ |
 

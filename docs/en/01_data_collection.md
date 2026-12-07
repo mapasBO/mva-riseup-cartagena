@@ -9,7 +9,7 @@ No new data were collected for Phase 1: we reuse layers already computed and val
 | Dimension | Indicators | Notes |
 |---|---|---|
 | Base | 10 base layers | barrios POT 2026; 500 m hexagons from the project GPKG |
-| CC | 6: Flood, Landslide, UrbanHeat, SeaLevelFlood, Wildfire, Slope | SeaLevelFlood is contained in Flood; Wildfire has little variation; Elevation excluded (D24) |
+| CC | 5: Flood, Landslide, UrbanHeat, SeaLevelFlood, Wildfire | SeaLevelFlood is contained in Flood; Wildfire has little variation; Elevation and Slope excluded (D24, D25) |
 | BIO | 3: RiparianBuffer, Birds, DryForest | Birds is already a 0–1 vulnerability |
 | URB | 6: PopDensity, Poverty_IPM, HousingDeficit, InformalSettlements, UrbanGrowth, Census2018_NARP | NARP: internal use, needs conceptual justification; ServiceAccess excluded (D24) |
 

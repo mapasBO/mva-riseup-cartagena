@@ -24,7 +24,7 @@ Controles por capa: CRS, tamaño de píxel, origen, NoData, rango de valores, % 
 | CCInd4 SeaLevelFlood | puntajes | – | 0.33 | 0.33 | 58 % |
 | CCInd5 Wildfire | puntajes | – | 0.33 | 0.67 | 57 % |
 | ~~CCCtx Elevation (−)~~ excluido D24 | min–max | sí (130 m) | 0.81 | 0.85 | 92 % |
-| CCInd6 Slope | min–max | sí (11.5°) | 0.25 | 0.60 | 92 % |
+| ~~CCCtx Slope~~ excluido D25 | min–max | sí (11.5°) | 0.25 | 0.60 | 92 % |
 | BIOInd1 RiparianBuffer | puntajes (invertidos) | – | 1.00 | 1.00 | 100 % |
 | BIOInd2 Birds | ya en 0–1 | – | 0.69 | 0.84 | 100 % |
 | BIOInd3 DryForest (−) | presencia | – | 1.00 | 1.00 | 100 % |
