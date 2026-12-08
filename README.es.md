@@ -34,8 +34,8 @@ MVA/COL/Cartagena/
 |---|---|---|
 | 0 Preparación | 1 | ✅ carpetas, tabla de equivalencias, repositorio |
 | 1 Indicadores | 2–4 | ✅ 14 indicadores en Data_Output |
-| 2 Vulnerabilidad | 4.5 | ⏳ |
-| 3 Hotspots (hexágonos de 500 m + barrios) | 5 | ⏳ |
+| 2 Vulnerabilidad | 4.5 | ✅ |
+| 3 Hotspots (hexágonos de 500 m + barrios + UCG, bivariado) | 5 | ✅ |
 
 ## Referencia y licencia
 El método sigue la estructura de la guía de UNOSAT sobre el flujo geoespacial del MVA (noviembre de 2024). La guía tiene licencia CC BY-NC-ND: este repositorio la cita y sigue sus pasos, pero **no** reproduce su texto ni sus figuras. Ver `docs/es/00_vision_general.md`.

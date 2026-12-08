@@ -43,6 +43,10 @@ def aggregate_unit(unit, min_share=0.0):
         cur = processing.run("native:extractbyexpression", {"INPUT": src, "EXPRESSION": f'"{key}" IS NOT NULL',
                                                              "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
         cur = processing.run("native:dissolve", {"INPUT": cur, "FIELD": [key], "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
+    if unit == "Hex500m":  # D18: whole hexagons that intersect the calculation area (not clipped)
+        cur = processing.run("native:extractbylocation", {
+            "INPUT": src, "PREDICATE": [0], "OUTPUT": "TEMPORARY_OUTPUT",
+            "INTERSECT": str(d("Data_Output", "Base_Layer") / f"{CITY}_BL_CalculationArea.gpkg")})["OUTPUT"]
     for pre, dim, nm in RASTERS:
         stats = [2] if pre != "MVA" else [0, 2, 3, 4]          # mean (+ count, median, stdev for MVA)
         cur = processing.run("native:zonalstatisticsfb", {
@@ -90,3 +94,77 @@ def aggregate_unit(unit, min_share=0.0):
         summary[f["MVA_clase"]] += 1
     log(unit, out.name, f"mean {mu:.3f} sd {sd:.3f}", summary)
     return out, (mu, sd, cuts), summary, key
+
+
+# ------------------------------------------------------------------ bivariate map (guide 5.4)
+URB_RAMP = ["#e8e8e8", "#eeaeae", "#f47474"]     # guide colours, variable 1 (urban, vertical)
+CC_RAMP = ["#e8e8e8", "#aec3bc", "#749f91"]      # guide colours, variable 2 (climate, horizontal)
+LEVEL = ["baja", "media", "alta"]
+
+
+def _multiply(c1, c2):
+    from qgis.PyQt.QtGui import QColor
+    a, b = QColor(c1), QColor(c2)
+    return QColor(a.red() * b.red() // 255, a.green() * b.green() // 255, a.blue() * b.blue() // 255)
+
+
+def bivariate(unit="Hex500m", x=("CC_mean", "Clima"), y=("URB_mean", "Urbana")):
+    """3 x 3 bivariate classes with terciles of each dimension over the units (D30).
+    Colours = guide ramps combined with 'multiply', computed per class so the legend is fixed."""
+    import processing
+    from qgis.core import (QgsVectorLayer, QgsField, QgsCategorizedSymbolRenderer, QgsRendererCategory, QgsSymbol)
+    from qgis.PyQt.QtCore import QVariant
+    from qgis.PyQt.QtGui import QColor
+    src = d("Data_Output", "Combined") / f"{CITY}_Combined_Vulnerability_{unit}.gpkg"
+    out = d("Data_Output", "Combined") / f"{CITY}_ClimateUrban_Bivariate_{unit}.gpkg"
+    for ext in ("", "-wal", "-shm"):
+        if os.path.exists(str(out) + ext):
+            os.remove(str(out) + ext)
+    vl = QgsVectorLayer(str(src), "src", "ogr")
+    num = lambda v: isinstance(v, (int, float))          # GPKG NULLs arrive as QVariant, not None
+    feats = [f for f in vl.getFeatures() if num(f[x[0]]) and num(f[y[0]])]
+    tx = np.percentile([float(f[x[0]]) for f in feats], [100 / 3, 200 / 3])
+    ty = np.percentile([float(f[y[0]]) for f in feats], [100 / 3, 200 / 3])
+    mem = processing.run("native:extractbyexpression", {"INPUT": str(src), "EXPRESSION":
+                         f'"{x[0]}" IS NOT NULL AND "{y[0]}" IS NOT NULL', "OUTPUT": "TEMPORARY_OUTPUT"})["OUTPUT"]
+    pr = mem.dataProvider()
+    pr.addAttributes([QgsField("CC_t", QVariant.Int), QgsField("URB_t", QVariant.Int), QgsField("BIV_clase", QVariant.String)])
+    mem.updateFields()
+    ix, iy, ic = (mem.fields().indexOf(n) for n in ("CC_t", "URB_t", "BIV_clase"))
+    for f in mem.getFeatures():
+        cx = int(np.digitize(f[x[0]], tx, right=True)) + 1
+        cy = int(np.digitize(f[y[0]], ty, right=True)) + 1
+        pr.changeAttributeValues({f.id(): {ix: cx, iy: cy, ic: f"C{cx}U{cy}"}})
+    processing.run("native:savefeatures", {"INPUT": mem, "OUTPUT": str(out), "LAYER_NAME": out.stem})
+    res = QgsVectorLayer(str(out), out.stem, "ogr")
+    fmt = lambda v: f"{v:.2f}".replace(".", ",")
+    cats, counts = [], {}
+    for f in res.getFeatures():
+        counts[f["BIV_clase"]] = counts.get(f["BIV_clase"], 0) + 1
+    for cy in (3, 2, 1):
+        for cx in (1, 2, 3):
+            code = f"C{cx}U{cy}"
+            sym = QgsSymbol.defaultSymbol(res.geometryType()); sym.setColor(_multiply(URB_RAMP[cy - 1], CC_RAMP[cx - 1]))
+            sym.symbolLayer(0).setStrokeColor(QColor("#ffffff")); sym.symbolLayer(0).setStrokeWidth(0.2)
+            cats.append(QgsRendererCategory(code, sym, f"{x[1]} {LEVEL[cx-1]} · {y[1]} {LEVEL[cy-1]} ({counts.get(code, 0)})"))
+    res.setRenderer(QgsCategorizedSymbolRenderer("BIV_clase", cats))
+    res.saveNamedStyle(str(out)[:-5] + ".qml")
+    log("Bivariate", out.name, "terciles", x[1], [round(float(v), 3) for v in tx], y[1], [round(float(v), 3) for v in ty])
+    return out, tx, ty, counts
+
+
+def bivariate_legend_png(out_png, x_name="Clima", y_name="Urbana"):
+    """3 x 3 legend image (guide 5.4.2 uses the Bivariate Legend plugin; this draws the same grid)."""
+    from qgis.PyQt.QtGui import QImage, QPainter, QColor, QFont
+    from qgis.PyQt.QtCore import Qt, QRectF
+    s, m = 60, 70
+    img = QImage(m + 3 * s + 20, 3 * s + m + 10, QImage.Format_ARGB32); img.fill(QColor("white"))
+    p = QPainter(img); p.setRenderHint(QPainter.Antialiasing)
+    for cy in (1, 2, 3):
+        for cx in (1, 2, 3):
+            p.fillRect(QRectF(m + (cx - 1) * s, (3 - cy) * s + 10, s, s), _multiply(URB_RAMP[cy - 1], CC_RAMP[cx - 1]))
+    p.setPen(QColor("#333333")); f = QFont("Arial", 11); p.setFont(f)
+    p.drawText(QRectF(m, 3 * s + 15, 3 * s, 25), Qt.AlignCenter, f"{x_name} →")
+    p.save(); p.translate(20, 10 + 3 * s); p.rotate(-90); p.drawText(QRectF(0, 0, 3 * s, 25), Qt.AlignCenter, f"{y_name} →"); p.restore()
+    p.end(); img.save(str(out_png))
+    return out_png

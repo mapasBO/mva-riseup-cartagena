@@ -34,8 +34,8 @@ MVA/COL/Cartagena/
 |---|---|---|
 | 0 Preparation | 1 | ✅ folders, crosswalk, repo |
 | 1 Indicators | 2–4 | ✅ 14 indicators in Data_Output |
-| 2 Vulnerability | 4.5 | ⏳ |
-| 3 Hotspots (hexagons 500 m + barrios) | 5 | ⏳ |
+| 2 Vulnerability | 4.5 | ✅ |
+| 3 Hotspots (hexagons 500 m + barrios + UCG, bivariate) | 5 | ✅ |
 
 ## Reference and licence
 The method follows the structure of the UNOSAT guide on the geospatial workflow for MVA (November 2024). The guide is licensed CC BY-NC-ND: this repository cites it and follows its steps but does **not** reproduce its text or figures. See `docs/en/00_overview.md`.

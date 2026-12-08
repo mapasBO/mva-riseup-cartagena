@@ -7,4 +7,4 @@
 
 ## Hecho (2026-12-07)
 - `Cartagena_Combined_Vulnerability_Barrios.gpkg` y `_UCG.gpkg` en `Data_Output/Combined` (script `04_hotspots.py`, D29). Campos: `CC_mean`, `BIO_mean`, `URB_mean`, `MVA_mean`, `MVA_median`, `MVA_stdev`, `MVA_area_pct`, `MVA_clase`.
-- Pendiente: hexágonos de 500 m y mapa bivariado.
+- `Cartagena_Combined_Vulnerability_Hex500m.gpkg` (D30) y `Cartagena_ClimateUrban_Bivariate_Hex500m.gpkg` + `_Bivariate_Legend.png` (D30).
