@@ -4,3 +4,7 @@
 - Estadística zonal por unidad: media, mediana, desviación estándar y número de píxeles.
 - Mapa coroplético por dimensión y del índice combinado.
 - Mapa bivariado: Clima × Urbana por defecto (D10).
+
+## Hecho (2026-12-07)
+- `Cartagena_Combined_Vulnerability_Barrios.gpkg` y `_UCG.gpkg` en `Data_Output/Combined` (script `04_hotspots.py`, D29). Campos: `CC_mean`, `BIO_mean`, `URB_mean`, `MVA_mean`, `MVA_median`, `MVA_stdev`, `MVA_area_pct`, `MVA_clase`.
+- Pendiente: hexágonos de 500 m y mapa bivariado.
