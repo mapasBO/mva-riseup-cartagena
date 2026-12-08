@@ -7,7 +7,10 @@
 | Base layer | `<City>_BL_<Name>` | `Cartagena_BL_Neighbourhoods` |
 | Dimension vulnerability | `<City>_<Dimension>_Vulnerability` | `Cartagena_Climate_Vulnerability` |
 | Combined | `<City>_Combined_Vulnerability` | |
-| Hotspots | `<City>_<Dimension>_Vulnerability_<Unit>` | `Cartagena_Urban_Vulnerability_Hex500m` |
+| Aggregated MVA | `<City>_Combined_Vulnerability_<Unit>` | `Cartagena_Combined_Vulnerability_Barrios` |
+| Pairwise | `<City>_<Dim1><Dim2>_Vulnerability` | `Cartagena_ClimateUrban_Vulnerability` |
+| Bivariate | `<City>_<Dim1><Dim2>_Bivariate_<Unit>` | `Cartagena_ClimateUrban_Bivariate_Hex500m` |
+| Process files | `<What>_<City>_<what was done>` | `Flood_Cartagena_12m5.tif` |
 
 Folders: `MVA/<ISO3>/<City>/<Data_Input|Process|Data_Output>/<Base_Layer|CC|BIO|URB|Combined>`.
 

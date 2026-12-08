@@ -7,7 +7,10 @@
 | Capa base | `<Ciudad>_BL_<Nombre>` | `Cartagena_BL_Neighbourhoods` |
 | Vulnerabilidad por dimensión | `<Ciudad>_<Dimensión>_Vulnerability` | `Cartagena_Climate_Vulnerability` |
 | Combinada | `<Ciudad>_Combined_Vulnerability` | |
-| Hotspots | `<Ciudad>_<Dimensión>_Vulnerability_<Unidad>` | `Cartagena_Urban_Vulnerability_Hex500m` |
+| MVA agregado | `<Ciudad>_Combined_Vulnerability_<Unidad>` | `Cartagena_Combined_Vulnerability_Barrios` |
+| Pares | `<Ciudad>_<Dim1><Dim2>_Vulnerability` | `Cartagena_ClimateUrban_Vulnerability` |
+| Bivariado | `<Ciudad>_<Dim1><Dim2>_Bivariate_<Unidad>` | `Cartagena_ClimateUrban_Bivariate_Hex500m` |
+| Archivos de proceso | `<Qué>_<Ciudad>_<qué se hizo>` | `Flood_Cartagena_12m5.tif` |
 
 Los nombres de productos se dejan en inglés, como en la guía. Carpetas: `MVA/<ISO3>/<Ciudad>/<Data_Input|Process|Data_Output>/<Base_Layer|CC|BIO|URB|Combined>`.
 

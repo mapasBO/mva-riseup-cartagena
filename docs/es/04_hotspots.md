@@ -1,10 +1,21 @@
-# 4. Hotspots  *(Fase 3 – por completar)*
+# 4. Hotspots (guía §5)
 
-- Unidades: hexágonos de 500 m completos que intersectan el área de cálculo (misma malla del indicador de aves, sin recortar) y barrios (D09, D18).
-- Estadística zonal por unidad: media, mediana, desviación estándar y número de píxeles.
-- Mapa coroplético por dimensión y del índice combinado.
-- Mapa bivariado: Clima × Urbana por defecto (D10).
+## 4.1 Unidades de agregación
+| Unidad | Unidades | Con MVA | Clases (desviación estándar respecto de la media de las unidades) |
+|---|---|---|---|
+| Barrios (POT 2026) | 182 | 182 | muy alta 15 · alta 37 · media 66 · baja 59 · muy baja 5 (media 0,534, σ 0,043) |
+| UCG | 15 (disueltas por código) | 15 | muy alta 2 · alta 1 · media 8 · baja 3 · muy baja 1 (media 0,523, σ 0,023) |
+| Hexágonos de 500 m | 1.012 (completos, que tocan el área de cálculo) | 538 | muy alta 43 · alta 78 · media 260 · baja 136 · muy baja 21 (media 0,514, σ 0,052) |
 
-## Hecho (2026-12-07)
-- `Cartagena_Combined_Vulnerability_Barrios.gpkg` y `_UCG.gpkg` en `Data_Output/Combined` (script `04_hotspots.py`, D29). Campos: `CC_mean`, `BIO_mean`, `URB_mean`, `MVA_mean`, `MVA_median`, `MVA_stdev`, `MVA_area_pct`, `MVA_clase`.
-- `Cartagena_Combined_Vulnerability_Hex500m.gpkg` (D30) y los tres bivariados `Cartagena_{ClimateUrban,ClimateBiodiversity,BiodiversityUrban}_Bivariate_Hex500m.gpkg`, cada uno con su `_Bivariate_Legend.png` (D30, D31).
+Campos: `CC_mean`, `BIO_mean`, `URB_mean`, `MVA_mean`, `MVA_median`, `MVA_stdev`, `MVA_count`, `MVA_area_pct` (porcentaje de la unidad con dato de MVA), `MVA_clase` (D29, D30).
+Barrios más altos: Belén – La Bendición de Dios (0,70), Villa Rosa, Ciudadela La Paz, Villa Hermosa, Cerro de Albornoz, Nelson Mandela, Ciudad Bicentenario, Villa Fanny, Policarpa, Palestina – sobre todo por la dimensión urbana. Ciudadela La Paz (21 %) y Ciudad Bicentenario (24 %) tienen poca área con dato.
+UCG más altas: UCG 15 y UCG 6; la más baja: UCG 1 (centro histórico, Bocagrande).
+
+## 4.2 Mapas bivariados (guía §5.4)
+Tres pares en hexágonos, 3 clases por dimensión por terciles (los cortes fijos 0–0,33–0,66 de la guía dejarían casi todos los hexágonos en una clase). Colores: las rampas de la guía para urbana (rojos) y clima (verdes), morados para biodiversidad, combinadas por multiplicación y calculadas por clase, de modo que la leyenda no depende del modo de fusión (D30, D31). Cada mapa tiene su leyenda 3×3 en PNG.
+
+| Mapa | Hexágonos | Alta–alta |
+|---|---|---|
+| Clima × Urbana | 540 | 64 |
+| Clima × Biodiversidad | 597 | 56 |
+| Biodiversidad × Urbana | 683 | 46 |
