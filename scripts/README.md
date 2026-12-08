@@ -15,5 +15,5 @@ Antes de ejecutar, copie `config/local_paths.example.yaml` como `config/local_pa
 | `cartagena/03_vulnerability.py` | 2 | Dimension, pairwise and combined vulnerability / Vulnerabilidad por dimensión, pares y combinada |
 | `cartagena/04_hotspots.py` | 3 | Barrios, UCG, hexagons, bivariate maps / Barrios, UCG, hexágonos, bivariados |
 | `cartagena/05_metadata.py` | 4 | QGIS metadata (.qmd) / Metadatos QGIS |
-| `cartagena/06_layouts.py` | 3 | 22 A4 layouts, PDF and PNG export / 22 composiciones A4, exportación PDF y PNG |
+| `cartagena/06_layouts.py` | 3 | 23 bilingual A4 layouts with barrio labels, PDF and PNG export / 23 composiciones A4 bilingües con barrios, exportación PDF y PNG |
 | `common/mva_config.py` | – | Shared config helpers / Funciones de configuración comunes |

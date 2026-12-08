@@ -7,7 +7,8 @@ Reproducible application of the UN-Habitat / UNITAR-UNOSAT *Geospatial Workflow 
 - 14 indicators normalized 0–1 (1 = highest vulnerability), on a 12.5 m grid in EPSG:9377;
 - three dimension vulnerabilities;
 - a combined vulnerability (MVA);
-- aggregation to 182 barrios, 15 UCG and 500 m hexagons, including three bivariate hotspot maps.
+- aggregation to 182 barrios, 15 UCG and 500 m hexagons, including three bivariate hotspot maps;
+- 23 bilingual (ES/EN) A4 maps with representative barrio labels.
 
 [![Cartagena - combined vulnerability](docs/img/cartagena/maps/Cartagena_Combined_Vulnerability.png)](docs/img/cartagena/maps/Cartagena_Combined_Vulnerability.png)
 
@@ -22,10 +23,10 @@ Reproducible application of the UN-Habitat / UNITAR-UNOSAT *Geospatial Workflow 
 | Phase 1 – preprocessing | [02](docs/en/cartagena/02_preprocessing.md) | [02](docs/es/cartagena/02_preprocesamiento.md) |
 | Phase 1–2 – indicators and vulnerability | [03](docs/en/cartagena/03_indicators_vulnerability.md) | [03](docs/es/cartagena/03_indicadores_vulnerabilidad.md) |
 | Phase 3 – hotspots (barrios, UCG, hexagons, bivariate) | [04](docs/en/cartagena/04_hotspots.md) | [04](docs/es/cartagena/04_hotspots.md) |
-| **Map gallery (22 maps)** | [05](docs/en/cartagena/05_map_gallery.md) | [05](docs/es/cartagena/05_galeria_mapas.md) |
+| **Map gallery (23 maps)** | [05](docs/en/cartagena/05_map_gallery.md) | [05](docs/es/cartagena/05_galeria_mapas.md) |
 | Products and how to re-run | [06](docs/en/cartagena/06_outputs.md) | [06](docs/es/cartagena/06_productos.md) |
 | Limitations | [07](docs/en/cartagena/07_limitations.md) | [07](docs/es/cartagena/07_limitaciones.md) |
-| Decision log (D01–D31) | [decisions](docs/en/cartagena/decisions.md) | [decisiones](docs/es/cartagena/decisiones.md) |
+| Decision log (D01–D32) | [decisions](docs/en/cartagena/decisions.md) | [decisiones](docs/es/cartagena/decisiones.md) |
 
 ## Key results (guide classes 0–0.2 … 0.8–1, hectares)
 
@@ -43,7 +44,7 @@ With fixed classes 88 % of the combined index is "medium" (σ = 0.06), so maps u
 | Folder | Content |
 |---|---|
 | `docs/en`, `docs/es` | Method, decisions and deviations from the guide, step by step |
-| `docs/img/cartagena` | 22 maps (PNG, 150 dpi) and the 3×3 bivariate legends |
+| `docs/img/cartagena` | 23 bilingual maps (PNG, 150 dpi) and the 3×3 bivariate legends |
 | `config/cartagena.yaml` | CRS, grid, masks, scores and indicator list; `layer_crosswalk_cartagena.csv` maps project layers to guide names |
 | `scripts/cartagena` | PyQGIS scripts, one per step (run in order 00 → 06) |
 | `styles/cartagena` | QGIS styles (.qml) with labelled classes |
@@ -72,7 +73,8 @@ Aplicación reproducible de la guía de ONU-Hábitat / UNITAR-UNOSAT *Geospatial
 - 14 indicadores normalizados de 0 a 1 (1 = mayor vulnerabilidad), en una malla de 12,5 m en EPSG:9377;
 - tres vulnerabilidades por dimensión;
 - una vulnerabilidad combinada (MVA);
-- agregación por 182 barrios, 15 UCG y hexágonos de 500 m, con tres mapas bivariados de hotspots.
+- agregación por 182 barrios, 15 UCG y hexágonos de 500 m, con tres mapas bivariados de hotspots;
+- 23 mapas A4 bilingües (ES/EN) con nombres de barrios representativos.
 
 > La guía es (c) ONU-Hábitat / UNITAR-UNOSAT bajo licencia CC BY-NC-ND. Este repositorio sigue su estructura y la cita; no reproduce su texto ni sus figuras.
 
@@ -83,7 +85,7 @@ Aplicación reproducible de la guía de ONU-Hábitat / UNITAR-UNOSAT *Geospatial
 **Estructura:**
 
 - `docs/en` y `docs/es`: método, decisiones y desviaciones, paso a paso.
-- `docs/img/cartagena`: 22 mapas PNG y leyendas bivariadas.
+- `docs/img/cartagena`: 23 mapas PNG bilingües y leyendas bivariadas.
 - `config/cartagena.yaml`: SRC, malla, máscaras, puntajes e indicadores; `layer_crosswalk_cartagena.csv`: capas del proyecto → nombres de la guía.
 - `scripts/cartagena`: scripts PyQGIS por paso (ejecutar en orden 00 → 06).
 - `styles/cartagena`: estilos QGIS .qml.

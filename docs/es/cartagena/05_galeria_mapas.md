@@ -1,8 +1,10 @@
 # Cartagena - Galería de mapas
 
-Todos los mapas son composiciones A4 exportadas de `Cartagena_MVA_2026.qgz` (script `scripts/cartagena/06_layouts.py`), 22 mapas a 150 dpi. Haga clic en un mapa para verlo en tamaño completo. Valores 0–1, 1 = mayor vulnerabilidad.
+Todos los mapas son composiciones A4 exportadas de `Cartagena_MVA_2026.qgz` (script `scripts/cartagena/06_layouts.py`), 23 mapas bilingües (ES/EN) a 150 dpi. Haga clic en un mapa para verlo en tamaño completo. Valores 0–1, 1 = mayor vulnerabilidad.
 
 **Cómo leer los mapas.** Los mapas de indicadores usan 5 clases fijas de 0,2 (amenazas con puntajes Alta 1 / Media 0,67 / Baja 0,33). Los mapas de vulnerabilidad y por barrio usan clases por desviación estándar respecto de la media de Cartagena: *alta* significa más vulnerable que el promedio de la ciudad, no un nivel absoluto (D28). Los bivariados usan terciles de cada dimensión; el color más oscuro marca hexágonos donde ambas dimensiones están en el tercio más alto. Leyendas de los bivariados: `docs/img/cartagena/legends`.
+
+**Etiquetas.** Cada mapa muestra 25 barrios representativos: el más grande de cada UCG, barrios de referencia (Centro, Getsemaní, Bocagrande, Crespo, El Cabrero, Pie de la Popa) y los 3 barrios con mayor MVA (D32).
 
 ## Indicadores de cambio climático
 
@@ -67,10 +69,13 @@ Todos los mapas son composiciones A4 exportadas de `Cartagena_MVA_2026.qgz` (scr
 <table>
 <tr>
 <td align="center" width="50%"><a href="../../img/cartagena/maps/Cartagena_Barrios_Combined.png"><img src="../../img/cartagena/maps/Cartagena_Barrios_Combined.png" width="400" alt="MVA por barrio (182 barrios)"></a><br><sub>MVA por barrio (182 barrios)</sub></td>
-<td align="center" width="50%"><a href="../../img/cartagena/maps/Cartagena_Bivariate_URB_x_CC.png"><img src="../../img/cartagena/maps/Cartagena_Bivariate_URB_x_CC.png" width="400" alt="Bivariado Urbana × Clima (hexágonos de 500 m)"></a><br><sub>Bivariado Urbana × Clima (hexágonos de 500 m)</sub></td>
+<td align="center" width="50%"><a href="../../img/cartagena/maps/Cartagena_Hexagon_500m_Combined.png"><img src="../../img/cartagena/maps/Cartagena_Hexagon_500m_Combined.png" width="400" alt="MVA en hexágonos de 500 m (538 con datos)"></a><br><sub>MVA en hexágonos de 500 m (538 con datos)</sub></td>
 </tr>
 <tr>
+<td align="center" width="50%"><a href="../../img/cartagena/maps/Cartagena_Bivariate_URB_x_CC.png"><img src="../../img/cartagena/maps/Cartagena_Bivariate_URB_x_CC.png" width="400" alt="Bivariado Urbana × Clima (hexágonos de 500 m)"></a><br><sub>Bivariado Urbana × Clima (hexágonos de 500 m)</sub></td>
 <td align="center" width="50%"><a href="../../img/cartagena/maps/Cartagena_Bivariate_BIO_x_CC.png"><img src="../../img/cartagena/maps/Cartagena_Bivariate_BIO_x_CC.png" width="400" alt="Bivariado Biodiversidad × Clima"></a><br><sub>Bivariado Biodiversidad × Clima</sub></td>
+</tr>
+<tr>
 <td align="center" width="50%"><a href="../../img/cartagena/maps/Cartagena_Bivariate_URB_x_BIO.png"><img src="../../img/cartagena/maps/Cartagena_Bivariate_URB_x_BIO.png" width="400" alt="Bivariado Urbana × Biodiversidad"></a><br><sub>Bivariado Urbana × Biodiversidad</sub></td>
 </tr>
 </table>

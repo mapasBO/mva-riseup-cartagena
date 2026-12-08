@@ -169,9 +169,10 @@ def bivariate_legend_png(out_png, xdim="CC", ydim="URB"):
         for cx in (1, 2, 3):
             p.fillRect(QRectF(m + (cx - 1) * s, (3 - cy) * s + 10, s, s), _multiply(RAMPS[ydim][cy - 1], RAMPS[xdim][cx - 1]))
     p.setPen(QColor("#333333")); p.setFont(QFont("Arial", 11))
-    p.drawText(QRectF(m, 3 * s + 15, 3 * s, 25), Qt.AlignCenter, f"{DIM_LABEL[xdim]} →")
+    lab = {"CC": "Clima / Climate", "BIO": "Biodiversidad / Biodiversity", "URB": "Urbana / Urban"}   # bilingual (D32)
+    p.drawText(QRectF(m - 20, 3 * s + 15, 3 * s + 40, 25), Qt.AlignCenter, f"{lab[xdim]} →")
     p.save(); p.translate(20, 10 + 3 * s); p.rotate(-90)
-    p.drawText(QRectF(0, 0, 3 * s, 25), Qt.AlignCenter, f"{DIM_LABEL[ydim]} →"); p.restore()
+    p.drawText(QRectF(-20, 0, 3 * s + 40, 25), Qt.AlignCenter, f"{lab[ydim]} →"); p.restore()
     p.end(); img.save(str(out_png))
     return out_png
 
