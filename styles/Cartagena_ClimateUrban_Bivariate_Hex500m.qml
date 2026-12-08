@@ -146,15 +146,15 @@
   </elevation>
   <renderer-v2 enableorderby="0" attr="BIV_clase" referencescale="-1" forceraster="0" type="categorizedSymbol" symbollevels="0">
     <categories>
-      <category value="C1U3" render="true" label="Clima baja · Urbana alta (69)" uuid="{abb0ab50-23b5-4b3e-b58b-69d2b46b9846}" symbol="0" type="string"/>
-      <category value="C2U3" render="true" label="Clima media · Urbana alta (47)" uuid="{e26ffb49-2ae9-4553-9c41-3338a2d7bafe}" symbol="1" type="string"/>
-      <category value="C3U3" render="true" label="Clima alta · Urbana alta (64)" uuid="{1b7afec3-6fb8-42cd-95bf-638ca50b6b86}" symbol="2" type="string"/>
-      <category value="C1U2" render="true" label="Clima baja · Urbana media (72)" uuid="{7b22eba6-ad20-4fe5-96ce-f64edd18d52e}" symbol="3" type="string"/>
-      <category value="C2U2" render="true" label="Clima media · Urbana media (55)" uuid="{c3317421-ab3a-4ac5-9294-2e040a48a2a8}" symbol="4" type="string"/>
-      <category value="C3U2" render="true" label="Clima alta · Urbana media (53)" uuid="{fef4df68-3372-42dd-80b9-2f9ec95dc8ce}" symbol="5" type="string"/>
-      <category value="C1U1" render="true" label="Clima baja · Urbana baja (39)" uuid="{aab9fbff-cd45-42e2-90c0-0176b787493d}" symbol="6" type="string"/>
-      <category value="C2U1" render="true" label="Clima media · Urbana baja (78)" uuid="{ce3c95d5-ca45-44e8-b865-68cf6566ea4c}" symbol="7" type="string"/>
-      <category value="C3U1" render="true" label="Clima alta · Urbana baja (63)" uuid="{9c6fa879-351a-404f-b4fb-8be4ed1edd5a}" symbol="8" type="string"/>
+      <category value="CC1_URB3" render="true" label="Clima baja · Urbana alta (69)" uuid="{3715c1ee-e5da-48e0-b287-eb25ce036510}" symbol="0" type="string"/>
+      <category value="CC2_URB3" render="true" label="Clima media · Urbana alta (47)" uuid="{98313985-7cf5-4ee8-b268-85e5d44ec554}" symbol="1" type="string"/>
+      <category value="CC3_URB3" render="true" label="Clima alta · Urbana alta (64)" uuid="{07e99f06-dac5-4d4d-b673-47d143c4a11c}" symbol="2" type="string"/>
+      <category value="CC1_URB2" render="true" label="Clima baja · Urbana media (72)" uuid="{62c73f41-9716-4d3e-99e6-43f003a0078c}" symbol="3" type="string"/>
+      <category value="CC2_URB2" render="true" label="Clima media · Urbana media (55)" uuid="{8aec1c12-f0fa-4fe2-aaca-21086953b6fa}" symbol="4" type="string"/>
+      <category value="CC3_URB2" render="true" label="Clima alta · Urbana media (53)" uuid="{133a14f5-2b7c-4227-a6d5-1e0cf9ad0fb6}" symbol="5" type="string"/>
+      <category value="CC1_URB1" render="true" label="Clima baja · Urbana baja (39)" uuid="{63aad17d-eaf5-4357-9f30-9d9b9a74e9ef}" symbol="6" type="string"/>
+      <category value="CC2_URB1" render="true" label="Clima media · Urbana baja (78)" uuid="{e523827d-fe08-4352-9377-730a814a4cc8}" symbol="7" type="string"/>
+      <category value="CC3_URB1" render="true" label="Clima alta · Urbana baja (63)" uuid="{89c73e98-536e-4248-bb66-eb134023f8e5}" symbol="8" type="string"/>
     </categories>
     <symbols>
       <symbol frame_rate="10" clip_to_extent="1" name="0" force_rhr="0" is_animated="0" type="fill" alpha="1">
@@ -165,7 +165,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{5a9b4203-06e9-4776-bff8-f8ffed97d704}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{32aeda2b-490f-4237-b610-af21e20925d9}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="221,105,105,255,rgb:0.8666667,0.4117647,0.4117647,1" name="color" type="QString"/>
@@ -196,7 +196,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{fc4864cc-53e2-49d1-bb7c-8b974c51ee78}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{3f8c8345-da21-4a94-92d4-1e5f6aa32bbe}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="166,88,85,255,rgb:0.6509804,0.345098,0.3333333,1" name="color" type="QString"/>
@@ -227,7 +227,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{e24cf885-8a64-44cf-bc90-c88f8f1920a7}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{e047ae46-cb84-467d-87cd-ea5963d2c280}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="110,72,65,255,rgb:0.4313725,0.2823529,0.254902,1" name="color" type="QString"/>
@@ -258,7 +258,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{bdfa184c-d4f2-489c-870e-2e2e6ae2932c}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{a4b79695-a3d1-4664-9118-15252d3de9b6}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="216,158,158,255,rgb:0.8470588,0.6196078,0.6196078,1" name="color" type="QString"/>
@@ -289,7 +289,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{5a781d8e-a072-4764-b005-55b30857b00a}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{99cde5b4-c675-4480-92b5-f235df3f343a}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="162,133,128,255,rgb:0.6352941,0.5215686,0.5019608,1" name="color" type="QString"/>
@@ -320,7 +320,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{84ee7bbb-2a9b-42d6-9d63-5865dc6e4a3c}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{42e7e455-bbe8-4b92-9b51-7a56e3114856}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="108,108,98,255,rgb:0.4235294,0.4235294,0.3843137,1" name="color" type="QString"/>
@@ -351,7 +351,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{cc6f03fc-07aa-4364-b48b-5d907918b3cb}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{5c1d1cc0-d520-4ca6-b81c-296cea0cd8d7}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="211,211,211,255,rgb:0.827451,0.827451,0.827451,1" name="color" type="QString"/>
@@ -382,7 +382,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{095aaa2d-4b5f-4bd2-8651-744019fae5da}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{a063c5eb-0c8a-46df-8acb-3019645bc389}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="158,177,171,255,rgb:0.6196078,0.6941176,0.6705882,1" name="color" type="QString"/>
@@ -413,7 +413,7 @@
             <Option value="collection" name="type" type="QString"/>
           </Option>
         </data_defined_properties>
-        <layer id="{b2c8a9f4-d714-4be7-a631-b56f57e67242}" class="SimpleFill" pass="0" enabled="1" locked="0">
+        <layer id="{912bc6c3-b615-4999-b9e7-7b43765d89b8}" class="SimpleFill" pass="0" enabled="1" locked="0">
           <Option type="Map">
             <Option value="3x:0,0,0,0,0,0" name="border_width_map_unit_scale" type="QString"/>
             <Option value="105,144,131,255,rgb:0.4117647,0.5647059,0.5137255,1" name="color" type="QString"/>
