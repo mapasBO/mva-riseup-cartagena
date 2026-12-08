@@ -2,7 +2,7 @@
 
 Run inside QGIS 3.44 (Python console):
     REPO = r"<path to mva-unosat-pyqgis>"
-    exec(open(REPO + r"/scripts/01_prepare_indicators.py", encoding="utf-8").read())
+    exec(open(REPO + r"/scripts/cartagena/01_prepare_indicators.py", encoding="utf-8").read())
     run_all()            # or call the steps one by one: copy_inputs(), base_layers(), calculation_area(), ...
 
 All steps are idempotent: an existing output is skipped unless overwrite=True.
@@ -18,7 +18,7 @@ import numpy as np
 from osgeo import gdal, ogr, osr
 
 gdal.UseExceptions()
-REPO = Path(globals().get("REPO") or Path(__file__).resolve().parents[1])
+REPO = Path(globals().get("REPO") or Path(__file__).resolve().parents[2])
 sys.path.insert(0, str(REPO / "scripts"))
 from common.mva_config import city_root, load_config, read_crosswalk  # noqa: E402
 

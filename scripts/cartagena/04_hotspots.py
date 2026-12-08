@@ -2,7 +2,7 @@
 
 Run inside QGIS after step 3:
     REPO = r"<path to mva-unosat-pyqgis>"
-    exec(open(REPO + r"/scripts/04_hotspots.py", encoding="utf-8").read())
+    exec(open(REPO + r"/scripts/cartagena/04_hotspots.py", encoding="utf-8").read())
     aggregate_unit("Barrios"); aggregate_unit("UCG")          # hexagons: aggregate_unit("Hex500m")
 
 For each unit: zonal mean of the three dimension rasters and of the combined MVA (guide 5.2),
@@ -12,7 +12,7 @@ labelled Muy baja … Muy alta with value ranges.
 Output: Data_Output/Combined/<City>_Combined_Vulnerability_<Unit>.gpkg (+ .qml style)
 """
 from pathlib import Path
-exec(open(str(Path(REPO) / "scripts" / "01_prepare_indicators.py"), encoding="utf-8").read())
+exec(open(str(Path(REPO) / "scripts" / "cartagena" / "01_prepare_indicators.py"), encoding="utf-8").read())
 
 UNITS = {"Barrios": (f"{CITY}_BL_Neighbourhoods", "Nombre_Ter"),
          "UCG": (f"{CITY}_BL_UCG", "ucg"),

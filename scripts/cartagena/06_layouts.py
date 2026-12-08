@@ -2,14 +2,14 @@
 
 Run inside QGIS with the result layers loaded (group MVA_Resultados / MVA_UNOSAT):
     REPO = r"<path to mva-unosat-pyqgis>"
-    exec(open(REPO + r"/scripts/06_layouts.py", encoding="utf-8").read())
+    exec(open(REPO + r"/scripts/cartagena/06_layouts.py", encoding="utf-8").read())
     build_all()                  # creates/replaces the layouts in the open project
     export_all(first, last)      # PDFs to MVA_Cartagena2026/Mapas (batches, to keep calls short)
 Each layout: title, map, legend, scale bar, north arrow, sources, and a note on how classes read
 (relative SD classes for vulnerability maps, terciles for bivariate maps, absolute 0–1 for indicators).
 """
 from pathlib import Path
-exec(open(str(Path(REPO) / "scripts" / "01_prepare_indicators.py"), encoding="utf-8").read())
+exec(open(str(Path(REPO) / "scripts" / "cartagena" / "01_prepare_indicators.py"), encoding="utf-8").read())
 
 from qgis.core import (QgsProject, QgsPrintLayout, QgsLayoutItemMap, QgsLayoutItemLegend, QgsLayoutItemLabel,
                        QgsLayoutItemScaleBar, QgsLayoutItemPicture, QgsLayoutPoint, QgsLayoutSize, QgsUnitTypes,
@@ -167,6 +167,11 @@ def make_layout(name, layer_name, title, subtitle, note, source):
         # label only in the legend: never rename the layer itself
         n1.setUseLayerName(False); n1.setName("Vulnerabilidad" if "Vulnerability" in layer_name else "Valor estandarizado")
         n2 = root.addLayer(ctx["perimeter"]); n2.setUseLayerName(False); n2.setName("Perímetro urbano")
+        from qgis.core import QgsMapLayerLegendUtils
+        from qgis.PyQt.QtCore import Qt as _Qt
+        nodes = lg.model().layerLegendNodes(n1)          # drop the raster "Band 1 (Gray)" line
+        keep = [i for i, nd in enumerate(nodes) if not str(nd.data(_Qt.DisplayRole)).startswith(("Band", "Banda"))]
+        QgsMapLayerLegendUtils.setLegendNodeOrder(n1, keep); lg.model().refreshLayerLegend(n1)
         lg.setStyleFont(QgsLegendStyle.Title, QFont("Arial", 10, QFont.Bold))
         lg.setStyleFont(QgsLegendStyle.Subgroup, QFont("Arial", 8, QFont.Bold))
         lg.setStyleFont(QgsLegendStyle.SymbolLabel, QFont("Arial", 8))
@@ -187,6 +192,26 @@ def make_layout(name, layer_name, title, subtitle, note, source):
 def build_all():
     made = [s[0] for s in SPECS if make_layout(*s)]
     log(len(made), "layouts"); return made
+
+
+PNG_NAME = {"01_MVA_combinado": "Combined_Vulnerability", "02_Vulnerabilidad_clima": "Climate_Vulnerability",
+            "03_Vulnerabilidad_biodiversidad": "Biodiversity_Vulnerability", "04_Vulnerabilidad_urbana": "Urban_Vulnerability",
+            "05_MVA_barrios": "Barrios_Combined", "06_Bivariado_clima_urbana": "Bivariate_URB_x_CC",
+            "07_Bivariado_clima_biodiversidad": "Bivariate_BIO_x_CC", "08_Bivariado_biodiversidad_urbana": "Bivariate_URB_x_BIO"}
+
+
+def export_repo_png(dpi=150):
+    """PNG of every layout to <repo>/docs/img/<city>/maps, named like the products (map gallery)."""
+    out = Path(REPO) / "docs" / "img" / CITY.lower() / "maps"; out.mkdir(parents=True, exist_ok=True)
+    done = []
+    for name in [s[0] for s in SPECS]:
+        lo = PRJ.layoutManager().layoutByName(name)
+        if lo is None:
+            continue
+        fn = f"{CITY}_{PNG_NAME.get(name, name.split('_Ind_')[-1])}.png"
+        st = QgsLayoutExporter.ImageExportSettings(); st.dpi = dpi
+        done.append((fn, QgsLayoutExporter(lo).exportToImage(str(out / fn), st) == QgsLayoutExporter.Success))
+    return done
 
 
 def export_all(first=0, last=None, fmt="pdf"):

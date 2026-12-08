@@ -2,7 +2,7 @@
 
 Run inside QGIS after step 1:
     REPO = r"<path to mva-unosat-pyqgis>"
-    exec(open(REPO + r"/scripts/02_normalize_indicators.py", encoding="utf-8").read())
+    exec(open(REPO + r"/scripts/cartagena/02_normalize_indicators.py", encoding="utf-8").read())
     normalize_all()
 
 Rules
@@ -16,7 +16,7 @@ Rules
 Writes Data_Output/<DIM>/<City>_<DIM>Ind<N>_<Name>.tif and Process/Combined/normalization_stats_<City>.csv
 """
 from pathlib import Path
-exec(open(str(Path(REPO) / "scripts" / "01_prepare_indicators.py"), encoding="utf-8").read())
+exec(open(str(Path(REPO) / "scripts" / "cartagena" / "01_prepare_indicators.py"), encoding="utf-8").read())
 
 CAP_RULE = 0.25
 MINMAX = {f"{CITY}_{n}" for n in CFG["minmax_indicators"]}

@@ -1,42 +1,102 @@
-# MVA – Multilayered Vulnerability Assessment, Cartagena de Indias (PyQGIS)
+# MVA Cartagena - Multilayered Vulnerability Assessment (Cartagena de Indias, Colombia)
 
-*[Leer en español](README.es.md)*
+**English** · [Español](#español)
 
-Reproducible PyQGIS implementation of **The Geospatial Workflow for Multilayered Vulnerability Assessment (MVA)** (UN-Habitat RISE UP, November 2024, technical assistance from UNITAR-UNOSAT), configured per city through a YAML file. First case: **Cartagena de Indias, Colombia** (`config/cartagena.yaml`).
+Reproducible application of the UN-Habitat / UNITAR-UNOSAT *Geospatial Workflow for Multilayered Vulnerability Assessment (MVA)* (RISE UP, November 2024) to **Cartagena de Indias, Colombia**. The workflow combines three dimensions – Climate Change (CC), Biodiversity (BIO) and Urban (URB) – into:
 
-The MVA crosses three dimensions – **Climate (CC)**, **Biodiversity (BIO)** and **Urban (URB)** – to find where vulnerabilities overlap. Indicators are normalised to 0–1 (1 = most vulnerable), averaged by dimension, combined into the MVA and aggregated to barrios, UCG and 500 m hexagons, with bivariate hotspot maps.
+- 14 indicators normalized 0–1 (1 = highest vulnerability), on a 12.5 m grid in EPSG:9377;
+- three dimension vulnerabilities;
+- a combined vulnerability (MVA);
+- aggregation to 182 barrios, 15 UCG and 500 m hexagons, including three bivariate hotspot maps.
 
-> **No data in this repository** – only code, method documentation, styles and metadata. Several layers are for internal use, derive from census microdata or require attribution.
+[![Cartagena - combined vulnerability](docs/img/cartagena/maps/Cartagena_Combined_Vulnerability.png)](docs/img/cartagena/maps/Cartagena_Combined_Vulnerability.png)
 
-## Cartagena at a glance
-- 14 indicators: CC 5 (flood, landslide, urban heat, sea-level flood, wildfire) · BIO 3 (riparian buffer, birds, dry forest) · URB 6 (density, poverty IPM, housing deficit, informal settlements, urban growth, % NARP).
-- Calculation area 15,804 ha, EPSG:9377, 12.5 m grid.
-- Outputs: dimension and combined MVA rasters; MVA by 182 barrios, 15 UCG and 1,012 hexagons; three bivariate maps.
+> The guide itself is (c) UN-Habitat / UNITAR-UNOSAT under CC BY-NC-ND. This repository follows its structure and cites it; it does not reproduce its text or figures.
+
+## Start here
+
+| | English | Español |
+|---|---|---|
+| Overview and deviations from the guide | [00_overview](docs/en/00_overview.md) | [00_resumen](docs/es/00_resumen.md) |
+| Phase 0–1 – data and layer mapping | [01](docs/en/cartagena/01_data_collection.md) | [01](docs/es/cartagena/01_recoleccion_datos.md) |
+| Phase 1 – preprocessing | [02](docs/en/cartagena/02_preprocessing.md) | [02](docs/es/cartagena/02_preprocesamiento.md) |
+| Phase 1–2 – indicators and vulnerability | [03](docs/en/cartagena/03_indicators_vulnerability.md) | [03](docs/es/cartagena/03_indicadores_vulnerabilidad.md) |
+| Phase 3 – hotspots (barrios, UCG, hexagons, bivariate) | [04](docs/en/cartagena/04_hotspots.md) | [04](docs/es/cartagena/04_hotspots.md) |
+| **Map gallery (22 maps)** | [05](docs/en/cartagena/05_map_gallery.md) | [05](docs/es/cartagena/05_galeria_mapas.md) |
+| Products and how to re-run | [06](docs/en/cartagena/06_outputs.md) | [06](docs/es/cartagena/06_productos.md) |
+| Limitations | [07](docs/en/cartagena/07_limitations.md) | [07](docs/es/cartagena/07_limitaciones.md) |
+| Decision log (D01–D31) | [decisions](docs/en/cartagena/decisions.md) | [decisiones](docs/es/cartagena/decisiones.md) |
+
+## Key results (guide classes 0–0.2 … 0.8–1, hectares)
+
+| Dimension | Very low | Low | Medium | High | Very high | Mean |
+|---|---|---|---|---|---|---|
+| Climate | 90 | 387 | 8,198 | 810 | 4 | 0.51 |
+| Biodiversity | 0 | 0 | 387 | 3,830 | 11,586 | 0.86 |
+| Urban | 6,049 | 2,612 | 721 | 137 | 19 | 0.16 |
+| **Combined** | 0 | 219 | 7,440 | 753 | 1 | 0.52 |
+
+With fixed classes 88 % of the combined index is "medium" (σ = 0.06), so maps use standard-deviation classes that show **relative** hotspots within Cartagena. 15 barrios are very high – Belén–La Bendición de Dios, Villa Rosa, Ciudadela La Paz, Villa Hermosa, Nelson Mandela, among others – driven mainly by the urban dimension; UCG 15 and UCG 6 are the highest UCG. 64 hexagons are in the top third of both urban and climate vulnerability ([04](docs/en/cartagena/04_hotspots.md)).
 
 ## Repository layout
-```
-config/    cartagena.yaml · layer_crosswalk_cartagena.csv (project layer → guide name) · local_paths.example.yaml
-scripts/   00_setup_folders · 01_prepare_indicators · 02_normalize_indicators · 03_vulnerability · 04_hotspots · 05_metadata · 06_layouts · common/
-docs/en/   00 overview · 01 data · 02 preprocessing · 03 indicators & vulnerability · 04 hotspots · 05 outputs · 06 limitations · decisions · naming
-docs/es/   the same in Spanish
-styles/    QGIS .qml styles of the result maps          metadata/  QGIS .qmd metadata of the products (XML only)
-```
-Data folders (outside the repo) follow the guide: `MVA/COL/Cartagena/{Data_Input,Process,Data_Output}/{Base_Layer,CC,BIO,URB,Combined}`.
 
-## Running
-1. Copy `config/local_paths.example.yaml` to `config/local_paths.yaml` and set your paths (git-ignored).
-2. In the QGIS 3.44 Python console run the steps in order – see `docs/en/05_outputs.md`.
+| Folder | Content |
+|---|---|
+| `docs/en`, `docs/es` | Method, decisions and deviations from the guide, step by step |
+| `docs/img/cartagena` | 22 maps (PNG, 150 dpi) and the 3×3 bivariate legends |
+| `config/cartagena.yaml` | CRS, grid, masks, scores and indicator list; `layer_crosswalk_cartagena.csv` maps project layers to guide names |
+| `scripts/cartagena` | PyQGIS scripts, one per step (run in order 00 → 06) |
+| `styles/cartagena` | QGIS styles (.qml) with labelled classes |
+| `metadata/cartagena` | QGIS metadata (.qmd) of the 36 products |
 
-## Status
-| Phase | Guide section | Status |
-|---|---|---|
-| 0 Preparation | 1 | ✅ |
-| 1 Indicators | 2–4.4 | ✅ 14 indicators |
-| 2 Vulnerability | 4.5 | ✅ dimensions, pairs, MVA |
-| 3 Hotspots | 5 | ✅ barrios, UCG, hexagons, 3 bivariate maps |
-| 4 Documentation | – | ✅ EN/ES, decisions D01–D31, metadata |
+Data (rasters, GeoPackages) are **not** included because of their licences and size.
 
-## Reference and licence
-UN-Habitat (2024). *The Geospatial Workflow for Multilayered Vulnerability Assessment (MVA)*. RISE UP, United Nations Human Settlements Programme; technical assistance UNITAR-UNOSAT (M. M. Billah, K. Mashfiq, W. Bunnasarn). The guide is licensed CC BY-NC-ND: this repository cites it and follows its structure but does not reproduce its text or figures.
+## Requirements and use
 
-Code: MIT (`LICENSE`). Documentation: CC BY 4.0.
+QGIS 3.44 or newer (PyQGIS, GDAL and NumPy included). Copy `config/local_paths.example.yaml` to `config/local_paths.yaml`, set your folders, and run the scripts from the QGIS Python console (see [scripts/README](scripts/README.md)).
+
+## Licence and citation
+
+- Code (`scripts/`, `config/`): [MIT](LICENSE).
+- Documentation, maps, styles and metadata: [CC BY 4.0](LICENSE-docs.md).
+- How to cite: [CITATION.cff](CITATION.cff).
+
+Maps show results of a technical vulnerability assessment; they are not official boundaries or hazard maps.
+
+---
+
+## Español
+
+Aplicación reproducible de la guía de ONU-Hábitat / UNITAR-UNOSAT *Geospatial Workflow for Multilayered Vulnerability Assessment (MVA)* (RISE UP, noviembre de 2024) en **Cartagena de Indias, Colombia**. El flujo combina tres dimensiones – Cambio Climático (CC), Biodiversidad (BIO) y Urbana (URB) – en:
+
+- 14 indicadores normalizados de 0 a 1 (1 = mayor vulnerabilidad), en una malla de 12,5 m en EPSG:9377;
+- tres vulnerabilidades por dimensión;
+- una vulnerabilidad combinada (MVA);
+- agregación por 182 barrios, 15 UCG y hexágonos de 500 m, con tres mapas bivariados de hotspots.
+
+> La guía es (c) ONU-Hábitat / UNITAR-UNOSAT bajo licencia CC BY-NC-ND. Este repositorio sigue su estructura y la cita; no reproduce su texto ni sus figuras.
+
+**Por dónde empezar:** ver la tabla *Start here* (columna Español), en especial la [galería de mapas](docs/es/cartagena/05_galeria_mapas.md).
+
+**Resultados principales:** con las clases fijas de la guía el 88 % del índice combinado queda en "media" (σ = 0,06); por eso los mapas usan clases por desviación estándar, que muestran hotspots **relativos** dentro de Cartagena. 15 barrios quedan en muy alta – Belén–La Bendición de Dios, Villa Rosa, Ciudadela La Paz, Villa Hermosa, Nelson Mandela, entre otros – sobre todo por la dimensión urbana; las UCG 15 y 6 son las más altas. 64 hexágonos están en el tercio superior de vulnerabilidad urbana y climática a la vez ([04](docs/es/cartagena/04_hotspots.md)).
+
+**Estructura:**
+
+- `docs/en` y `docs/es`: método, decisiones y desviaciones, paso a paso.
+- `docs/img/cartagena`: 22 mapas PNG y leyendas bivariadas.
+- `config/cartagena.yaml`: SRC, malla, máscaras, puntajes e indicadores; `layer_crosswalk_cartagena.csv`: capas del proyecto → nombres de la guía.
+- `scripts/cartagena`: scripts PyQGIS por paso (ejecutar en orden 00 → 06).
+- `styles/cartagena`: estilos QGIS .qml.
+- `metadata/cartagena`: metadatos .qmd de los 36 productos.
+
+Los datos (rásteres, GeoPackages) **no** se incluyen por sus licencias y su tamaño.
+
+**Requisitos y uso:** QGIS 3.44 o superior. Copie `config/local_paths.example.yaml` como `config/local_paths.yaml`, ponga sus carpetas y ejecute los scripts desde la consola Python de QGIS (ver [scripts/README](scripts/README.md)).
+
+**Licencia y cita:**
+
+- Código: [MIT](LICENSE).
+- Documentación, mapas, estilos y metadatos: [CC BY 4.0](LICENSE-docs.md).
+- Cómo citar: [CITATION.cff](CITATION.cff).
+
+Los mapas muestran resultados de una evaluación técnica de vulnerabilidad; no son límites ni mapas de amenaza oficiales.

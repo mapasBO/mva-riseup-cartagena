@@ -1,5 +1,9 @@
 # Styles / Estilos
 
-QGIS styles (.qml) of the vulnerability maps: standard-deviation classes around the Cartagena mean, labelled Muy baja … Muy alta with value ranges (D28). Load in Layer Properties → Symbology → Style → Load Style.
+`cartagena/`: QGIS styles (.qml) of the result maps. Load with *Layer Properties > Symbology > Style > Load Style*.
+`cartagena/`: estilos QGIS (.qml) de los mapas de resultados. Se cargan con *Propiedades de la capa > Simbología > Estilo > Cargar estilo*.
 
-Estilos QGIS (.qml) de los mapas de vulnerabilidad: clases por desviación estándar respecto de la media de Cartagena, con nombre y rango (D28). Se cargan en Propiedades → Simbología → Estilo → Cargar estilo.
+| Style / Estilo | Classes / Clases |
+|---|---|
+| `Cartagena_<Dimension>_Vulnerability.qml`, `Cartagena_Combined_Vulnerability*.qml` | Mean ± 0.5 and ± 1.5 standard deviations, labelled Muy baja … Muy alta with value ranges (D28) / Media ± 0,5 y ± 1,5 desviaciones estándar, con nombre y rango |
+| `Cartagena_*_Bivariate_Hex500m.qml` | 3 × 3 terciles, colours computed per class (D30, D31) / Terciles 3 × 3, colores calculados por clase |

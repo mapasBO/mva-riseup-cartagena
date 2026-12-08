@@ -2,12 +2,12 @@
 
 Run inside QGIS after steps 1–4:
     REPO = r"<path to mva-unosat-pyqgis>"
-    exec(open(REPO + r"/scripts/05_metadata.py", encoding="utf-8").read())
+    exec(open(REPO + r"/scripts/cartagena/05_metadata.py", encoding="utf-8").read())
     write_all_metadata()          # writes <product>.qmd next to each file and copies them to <repo>/metadata/
 """
 import shutil
 from pathlib import Path
-exec(open(str(Path(REPO) / "scripts" / "01_prepare_indicators.py"), encoding="utf-8").read())
+exec(open(str(Path(REPO) / "scripts" / "cartagena" / "01_prepare_indicators.py"), encoding="utf-8").read())
 
 GUIDE = ("UN-Habitat (2024). The Geospatial Workflow for Multilayered Vulnerability Assessment (MVA). RISE UP, "
          "United Nations Human Settlements Programme; technical assistance UNITAR-UNOSAT.")
@@ -84,7 +84,7 @@ def _products():
 
 def write_all_metadata():
     from qgis.core import QgsRasterLayer, QgsVectorLayer
-    dst = Path(REPO) / "metadata"; dst.mkdir(exist_ok=True)
+    dst = Path(REPO) / "metadata" / CITY.lower(); dst.mkdir(parents=True, exist_ok=True)
     done = []
     for path, title, abstract, kw, hist in _products():
         if not path.exists():
