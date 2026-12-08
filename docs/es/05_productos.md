@@ -28,5 +28,9 @@ exec(open(REPO + "/scripts/04_hotspots.py", encoding="utf-8").read())
 for u in ["Barrios", "UCG", "Hex500m"]: aggregate_unit(u)
 bivariate_all("Hex500m")
 exec(open(REPO + "/scripts/05_metadata.py", encoding="utf-8").read()); write_all_metadata()
+exec(open(REPO + "/scripts/06_layouts.py", encoding="utf-8").read()); build_all(); export_all()
 ```
 En Windows, las capas cargadas en un proyecto QGIS bloquean sus archivos: quitarlas del proyecto antes de volver a ejecutar.
+
+## Diseños de impresión
+22 diseños A4 en el proyecto QGIS (`06_layouts.py`): 01 MVA · 02–04 dimensiones · 05 MVA por barrio · 06–08 bivariados · 10–23 los 14 indicadores. Cada uno con leyenda, escala, norte, fuentes y una nota sobre cómo leer las clases (relativas por desviación estándar, terciles, o 0–1 absoluto en indicadores). PDF en `MVA_Cartagena2026/Mapas` (no se versionan).

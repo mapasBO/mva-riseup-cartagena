@@ -28,5 +28,9 @@ exec(open(REPO + "/scripts/04_hotspots.py", encoding="utf-8").read())
 for u in ["Barrios", "UCG", "Hex500m"]: aggregate_unit(u)
 bivariate_all("Hex500m")
 exec(open(REPO + "/scripts/05_metadata.py", encoding="utf-8").read()); write_all_metadata()
+exec(open(REPO + "/scripts/06_layouts.py", encoding="utf-8").read()); build_all(); export_all()
 ```
 Layers loaded in a QGIS project lock their files on Windows: remove them from the project before re-running.
+
+## Print layouts
+22 A4 layouts in the QGIS project (`06_layouts.py`): 01 MVA · 02–04 dimensions · 05 MVA by barrio · 06–08 bivariate · 10–23 the 14 indicators. Each has legend, scale bar, north arrow, sources and a note on how to read the classes (relative SD classes, terciles, or absolute 0–1 for indicators). PDFs in `MVA_Cartagena2026/Mapas` (not versioned).

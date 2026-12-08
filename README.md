@@ -16,7 +16,7 @@ The MVA crosses three dimensions – **Climate (CC)**, **Biodiversity (BIO)** an
 ## Repository layout
 ```
 config/    cartagena.yaml · layer_crosswalk_cartagena.csv (project layer → guide name) · local_paths.example.yaml
-scripts/   00_setup_folders · 01_prepare_indicators · 02_normalize_indicators · 03_vulnerability · 04_hotspots · 05_metadata · common/
+scripts/   00_setup_folders · 01_prepare_indicators · 02_normalize_indicators · 03_vulnerability · 04_hotspots · 05_metadata · 06_layouts · common/
 docs/en/   00 overview · 01 data · 02 preprocessing · 03 indicators & vulnerability · 04 hotspots · 05 outputs · 06 limitations · decisions · naming
 docs/es/   the same in Spanish
 styles/    QGIS .qml styles of the result maps          metadata/  QGIS .qmd metadata of the products (XML only)

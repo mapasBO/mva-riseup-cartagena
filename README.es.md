@@ -16,7 +16,7 @@ El MVA cruza tres dimensiones – **Clima (CC)**, **Biodiversidad (BIO)** y **Ur
 ## Estructura del repositorio
 ```
 config/    cartagena.yaml · layer_crosswalk_cartagena.csv (capa del proyecto → nombre de la guía) · local_paths.example.yaml
-scripts/   00_setup_folders · 01_prepare_indicators · 02_normalize_indicators · 03_vulnerability · 04_hotspots · 05_metadata · common/
+scripts/   00_setup_folders · 01_prepare_indicators · 02_normalize_indicators · 03_vulnerability · 04_hotspots · 05_metadata · 06_layouts · common/
 docs/es/   00 visión general · 01 datos · 02 preprocesamiento · 03 indicadores y vulnerabilidad · 04 hotspots · 05 productos · 06 limitaciones · decisiones · nomenclatura
 docs/en/   lo mismo en inglés
 styles/    estilos .qml de los mapas de resultados        metadata/  metadatos .qmd de los productos (solo XML)
